@@ -1,0 +1,86 @@
+{
+  "name": "mfadul24/kount-commerce",
+  "description": "PHP SDK for the Kount 360 Commerce APIs (Payments Fraud 2.0) — PSR-18/PSR-17 based, OAuth2 client-credentials with optional PSR-6 token caching, plus a legacy RIS migration facade.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Marcos Fadul"
+    }
+  ],
+  "keywords": [
+    "kount",
+    "kount-360",
+    "fraud",
+    "risk",
+    "payments",
+    "sdk",
+    "psr-18"
+  ],
+  "autoload": {
+    "psr-4": {
+      "Kount\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Kount\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.2",
+    "php-http/discovery": "^1.19",
+    "phpdocumentor/type-resolver": "^1.8",
+    "phpstan/phpdoc-parser": "^1.0 || ^2.0",
+    "psr/cache": "^2.0 || ^3.0",
+    "psr/http-client": "^1.0",
+    "psr/http-client-implementation": "^1.0",
+    "psr/http-factory": "^1.0",
+    "psr/http-factory-implementation": "^1.0",
+    "psr/http-message": "^1.1 || ^2.0",
+    "psr/log": "^2.0 || ^3.0",
+    "symfony/property-access": "^6.4 || ^7.0",
+    "symfony/property-info": "^6.4 || ^7.0",
+    "symfony/serializer": "^6.4 || ^7.0"
+  },
+  "require-dev": {
+    "nyholm/psr7": "^1.8",
+    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan-phpunit": "^2.0",
+    "phpunit/phpunit": "^11.5",
+    "roave/security-advisories": "dev-latest",
+    "symfony/cache": "^6.4 || ^7.0",
+    "symfony/http-client": "^6.4 || ^7.0",
+    "symplify/easy-coding-standard": "^12.3"
+  },
+  "suggest": {
+    "psr/cache-implementation": "Reuse OAuth2 bearer tokens across processes/requests (e.g. symfony/cache)"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "extra": {
+    "branch-alias": {
+      "dev-main": "0.1.x-dev"
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "php-http/discovery": true
+    }
+  },
+  "scripts": {
+    "lint": "./vendor/bin/ecs check",
+    "lint:fix": "./vendor/bin/ecs check --fix",
+    "stan": "./vendor/bin/phpstan analyse --memory-limit=2g",
+    "test": "./vendor/bin/phpunit --exclude-group live --testdox --colors=always",
+    "test:live": "./vendor/bin/phpunit --group live --testdox --colors=always"
+  },
+  "scripts-descriptions": {
+    "lint": "Check code style (ECS).",
+    "lint:fix": "Fix code style (ECS).",
+    "stan": "Run PHPStan static analysis.",
+    "test": "Run unit + mocked integration tests.",
+    "test:live": "Run the gated live sandbox smoke test (needs KOUNT_SANDBOX_* env vars)."
+  }
+}

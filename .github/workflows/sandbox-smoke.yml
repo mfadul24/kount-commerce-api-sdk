@@ -1,0 +1,27 @@
+name: Sandbox smoke test (manual)
+
+# Evidence, never a CI gate: runs only on manual dispatch and needs the
+# KOUNT_SANDBOX_* repository secrets.
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - uses: ramsey/composer-install@v3
+
+      - name: Live sandbox smoke test
+        env:
+          KOUNT_SANDBOX_CLIENT_ID: ${{ secrets.KOUNT_SANDBOX_CLIENT_ID }}
+          KOUNT_SANDBOX_CLIENT_SECRET: ${{ secrets.KOUNT_SANDBOX_CLIENT_SECRET }}
+          KOUNT_SANDBOX_SERVER_URL: ${{ secrets.KOUNT_SANDBOX_SERVER_URL }}
+          KOUNT_SANDBOX_TOKEN_URL: ${{ secrets.KOUNT_SANDBOX_TOKEN_URL }}
+        run: vendor/bin/phpunit --group live

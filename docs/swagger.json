@@ -1,0 +1,2652 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Commerce APIs",
+    "version": "2.0.0",
+    "description": "# Authentication\n\n<!-- ReDoc-Inject: <security-definitions> -->"
+  },
+  "paths": {
+    "/v2/orders": {
+      "post": {
+        "summary": "Evaluate Order",
+        "operationId": "CommerceOrchestrator_EvaluateOrderRisk",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "Unique event identifier throughout Kount systems\n\nExample: `2438ac3c-37eb-4902-adef-ed16b4431030`\n\nPattern: `^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$`",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvaluateOrderRiskResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation request failed",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "Unique event identifier throughout Kount systems\n\nExample: `2438ac3c-37eb-4902-adef-ed16b4431030`\n\nPattern: `^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$`",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/k360common.v1.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "internal error",
+            "headers": {
+              "X-Correlation-Id": {
+                "description": "Unique event identifier throughout Kount systems\n\nExample: `2438ac3c-37eb-4902-adef-ed16b4431030`\n\nPattern: `^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$`",
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/k360common.v1.ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/rpc.Status"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "riskInquiry",
+            "description": "query parameter to include risk inquiry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "excludeDevice",
+            "description": "query parameter to exclude device collection for orders originating from a call center environment or kiosk",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "excludeFromPaymentsModel",
+            "description": "query parameter to exclude the order from payments fraud risk model training data set",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderPostBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/v2/orders:batchUpdateReversals": {
+      "patch": {
+        "summary": "Batch Update Reversals",
+        "operationId": "CommerceOrchestrator_BatchUpdateReversals",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/commerceorchestrator.v2.BatchUpdateReversalsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/rpc.Status"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/commerceorchestrator.v2.BatchUpdateReversalsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/v2/orders/{orderId}": {
+      "get": {
+        "summary": "Get Order",
+        "operationId": "CommerceOrchestrator_GetOrder",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/commerceorchestrator.v2.GetOrderResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/rpc.Status"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orderId",
+            "description": "Unique identifier of the order so the order can be queried and referenced in other contexts. For example, 'd121ea2210434ffc8a90daff9cc97e76'.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "tags": [
+          "Orders"
+        ]
+      },
+      "patch": {
+        "summary": "Update Order",
+        "operationId": "CommerceOrchestrator_UpdateOrder",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/commerceorchestrator.v2.UpdateOrderResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/rpc.Status"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orderId",
+            "description": "path parameter",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderPatchBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "tags": [
+          "Orders"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "auth": [
+        "k1_integration_api"
+      ]
+    }
+  ],
+  "x-speakeasy-retries": {
+    "backoff": {
+      "exponent": 1.5,
+      "initialInterval": 500,
+      "maxElapsedTime": 3600000,
+      "maxInterval": 60000
+    },
+    "retryConnectionErrors": true,
+    "statusCodes": [
+      "5XX"
+    ],
+    "strategy": "backoff"
+  },
+  "servers": [
+    {
+      "url": "/commerce"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "auth": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "https://login.kount.com/oauth2/ausdppksgrbyM0abp357",
+            "scopes": {
+              "k1_integration_api": "Kount API Scope"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "AVS.AVS": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The merchant-provided unique account ID of the user that placed the order. Uniqueness for this property is not enforced."
+          },
+          "type": {
+            "type": "string",
+            "example": "PRO_ACCOUNT",
+            "description": "Merchant-provided categorization of the account."
+          },
+          "creationDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-08-24T14:15:22Z",
+            "description": "The date and time that the user's account was created in the ISO 8601 format.",
+            "pattern": "YYYY-MM-DD'T'hh:mm:ss.fff'Z'"
+          },
+          "username": {
+            "type": "string",
+            "example": "johndoe1983",
+            "description": "The username of the user's account."
+          },
+          "accountIsActive": {
+            "type": "boolean",
+            "description": "A boolean indicating whether the user's account is still active."
+          }
+        }
+      },
+      "AddToListActionValue": {
+        "type": "object",
+        "properties": {
+          "listIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fieldTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListFieldType"
+            }
+          }
+        }
+      },
+      "Advertising": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "campaign": {
+            "$ref": "#/components/schemas/Advertising.Campaign"
+          },
+          "affiliate": {
+            "type": "string"
+          },
+          "subAffiliate": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Advertising.Event"
+            }
+          }
+        }
+      },
+      "Advertising.Campaign": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Advertising.Event": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentAlt": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          }
+        }
+      },
+      "Any": {
+        "type": "object",
+        "properties": {
+          "@type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "Authorization.Authorization": {
+        "type": "string",
+        "enum": [
+          "APPROVED",
+          "DECLINED",
+          "ERROR",
+          "UNKNOWN"
+        ]
+      },
+      "AuthorizationStatus": {
+        "type": "object",
+        "properties": {
+          "authResult": {
+            "$ref": "#/components/schemas/Authorization.Authorization"
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2022-10-31T22:01:43Z",
+            "description": "The date/time when the transaction was performed. Supported date/time format is RFC 3339. For example, \"2021-03-02T19:01:37Z\".",
+            "pattern": "YYYY-MM-DD'T'hh:mm:ss.fff'Z'"
+          },
+          "verificationResponse": {
+            "$ref": "#/components/schemas/VerificationResponse"
+          },
+          "declineCode": {
+            "type": "string",
+            "example": "01",
+            "description": "The code returned by the payment provider for the reason a card was declined."
+          },
+          "processorAuthCode": {
+            "type": "string",
+            "example": "741256",
+            "description": "The payment processor-provided authorization code."
+          },
+          "processorTransactionId": {
+            "type": "string",
+            "example": "NMI0983",
+            "description": "The unique ID the payment processor or gateway uses for the order. This field isn't required, but it is highly recommended. Uniqueness for this property is not enforced."
+          },
+          "acquirerReferenceNumber": {
+            "type": "string",
+            "example": "24492155067000123456789",
+            "description": "A unique identifier for a credit or debit card transaction, assigned by the acquiring bank as the transaction is routed through the card network. Used to identify the transaction during error investigation and dispute resolution. The format is a 23-digit numeric string."
+          },
+          "gateway": {
+            "$ref": "#/components/schemas/AuthorizationStatus.Gateway"
+          },
+          "eciResponseCode": {
+            "type": "string"
+          }
+        }
+      },
+      "AuthorizationStatus.Gateway": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Credit": {
+        "type": "object",
+        "properties": {
+          "creditType": {
+            "type": "string",
+            "example": "GIFT_CARD",
+            "description": "A merchant-defined identifier for the type of credit that was applied."
+          },
+          "amount": {
+            "type": "string",
+            "format": "uint64",
+            "example": "100",
+            "description": "The amount of the total order that was paid for through a credit in the currency's lowest denomination. This amount should be included in the taxAmount property. For example, the lowest denomination in USD is the penny, so $1.00 has a \"total\" of \"100\". The total must be a natural number, which includes \"0\"."
+          },
+          "currency": {
+            "type": "string",
+            "example": "USD",
+            "description": "The three-letter ISO-4217 code of the currency used in the promotional credit. If a code is not provided, it defaults to \"USD\". If the credit is in a non-monetary format (e.g.: loyalty points), the value of this property should be \"XXX\" (no currency)."
+          }
+        }
+      },
+      "Discount": {
+        "type": "object",
+        "properties": {
+          "percentage": {
+            "type": "number",
+            "format": "float",
+            "example": "0.1",
+            "description": "The percentage of the total amount that was reduced due to the promotion being applied, represented as a floating point number. For example: 0.1 means 10% discounted."
+          },
+          "amount": {
+            "type": "string",
+            "format": "uint64",
+            "example": "100",
+            "description": "The amount that the total was reduced by due to the promotion being applied in the currency's lowest denomination. This amount should be included in the taxAmount property. For example, the lowest denomination in USD is the penny, so $1.00 has a \"total\" of \"100\". The total must be a natural number, which includes \"0\"."
+          },
+          "currency": {
+            "type": "string",
+            "example": "USD",
+            "description": "The three-letter ISO-4217 code of the currency used in the promotion’s discount. If a code is not provided, it defaults to \"USD\"."
+          }
+        }
+      },
+      "ErrorResponse.ErrorObject": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "integer",
+            "description": "Response code"
+          },
+          "message": {
+            "type": "string",
+            "description": "Response message"
+          }
+        }
+      },
+      "EvaluateEventAction": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/EvaluateEventActionType"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "error": {
+            "type": "string"
+          },
+          "addToListValues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddToListActionValue"
+            }
+          }
+        }
+      },
+      "EvaluateEventActionType": {
+        "type": "string",
+        "enum": [
+          "ASSIGN_AGENT",
+          "ASSIGN_QUEUE",
+          "ASSIGN_FRAUD_ASSESSMENT",
+          "REMOVE_AGENT",
+          "REMOVE_TAGS",
+          "CALL_EKATA",
+          "ADD_TO_LIST",
+          "ADD_TAGS"
+        ]
+      },
+      "EvaluateOrderRiskResponse": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.0.0",
+            "description": "The version of the Payment Risk endpoint response contract used for this response, as a string containing a three-digit semantic version number."
+          },
+          "order": {
+            "$ref": "#/components/schemas/commerceorchestrator.v2.Order"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "FraudReportType": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "TC40",
+          "SAFE",
+          "OTHER"
+        ]
+      },
+      "Fulfillment": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "DIGITAL",
+            "description": "A string from an enumeration of types of fulfillment.\nTypes: \"SHIPPED\", \"DIGITAL\", \"STORE_PICK_UP\", \"LOCAL_DELIVERY\", \"STORE_DRIVE_UP\", \"IN_PERSON\"\nFulfillment Classes: All"
+          },
+          "shipping": {
+            "$ref": "#/components/schemas/k360common.v1.Shipping"
+          },
+          "recipientPerson": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "items": {
+            "type": "array",
+            "example": [
+              {
+                "id": "d121ea2210434ffc8a90daff9cc97e76",
+                "quantity": 3
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ItemQuantity"
+            },
+            "description": "An array of objects with and ID and quantity for each item."
+          },
+          "status": {
+            "type": "string",
+            "example": "PENDING",
+            "description": "A string of an enumeration of statuses of the current status of the fulfillment.\nPENDING – Awaiting fulfillment info\nUNFULFILLED – In progress, but not shipped\nON_HOLD – Waiting on upsell opportunities\nFULFILLED – Shipped (formerly SUCCESSFUL)\nSCHEDULED – Waiting for release (e.g.: prepaid subscriptions)\nPARTIALLY_FULFILLED – Portion is shipped\nDELAYED – Delayed\nCANCELED – Canceled"
+          },
+          "accessUrl": {
+            "type": "string",
+            "example": "https://example.com/digitalgood/1213901281290",
+            "description": "A string containing the URL the customer needs to visit to retrieve the digital good.\nFulfillment Classes: DIGITAL"
+          },
+          "store": {
+            "$ref": "#/components/schemas/Store"
+          },
+          "merchantFulfillmentId": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The merchant-provided unique identifier for this fulfillment. Uniqueness for this property is not enforced."
+          },
+          "digitalDownloaded": {
+            "type": "boolean",
+            "example": true,
+            "description": "Indicates whether a digital purchase has been fulfilled (i.e.: downloaded (true) or not (false))."
+          },
+          "downloadDeviceIp": {
+            "type": "string",
+            "example": "192.168.1.27",
+            "description": "The IP address of the device that was used to download the digital purchase in dotted decimal notation as identified by the customer/merchant."
+          }
+        }
+      },
+      "GetOrderResponse.Chargeback": {
+        "type": "object",
+        "properties": {
+          "isChargeback": {
+            "type": "boolean"
+          },
+          "reasonCode": {
+            "type": "string"
+          },
+          "cardType": {
+            "type": "string"
+          }
+        }
+      },
+      "GetOrderResponse.Order": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string"
+          },
+          "merchantOrderId": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "deviceSessionId": {
+            "type": "string"
+          },
+          "creationDateTime": {
+            "type": "string"
+          },
+          "userIp": {
+            "type": "string"
+          },
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/v1.Item"
+            }
+          },
+          "fulfillment": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fulfillment"
+            }
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/k360common.v1.Transaction"
+            }
+          },
+          "promotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Promotion"
+            }
+          },
+          "loyalty": {
+            "$ref": "#/components/schemas/Loyalty"
+          },
+          "customFields": {
+            "type": "object"
+          },
+          "riskInquiry": {
+            "$ref": "#/components/schemas/RiskInquiry"
+          },
+          "assignedAgent": {
+            "$ref": "#/components/schemas/AgentAlt"
+          },
+          "reversals": {
+            "$ref": "#/components/schemas/GetOrderResponse.Reversals"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Note"
+            }
+          },
+          "merchantCategoryCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "merchant": {
+            "$ref": "#/components/schemas/Merchant"
+          },
+          "advertising": {
+            "$ref": "#/components/schemas/Advertising"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "sourceCrm": {
+            "$ref": "#/components/schemas/SourceCrm"
+          }
+        }
+      },
+      "GetOrderResponse.Refund": {
+        "type": "object",
+        "properties": {
+          "isRefund": {
+            "type": "boolean"
+          },
+          "refundDateTime": {
+            "type": "string"
+          },
+          "refundAmount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currency": {
+            "type": "string"
+          }
+        }
+      },
+      "GetOrderResponse.Reversals": {
+        "type": "object",
+        "properties": {
+          "chargeback": {
+            "$ref": "#/components/schemas/GetOrderResponse.Chargeback"
+          },
+          "refund": {
+            "$ref": "#/components/schemas/GetOrderResponse.Refund"
+          },
+          "fraudReportType": {
+            "$ref": "#/components/schemas/FraudReportType"
+          }
+        }
+      },
+      "Ip": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "example": "192.168.1.1",
+            "description": "The IP address of the device or, if it's using a proxy, the IP address of the proxy."
+          },
+          "organization": {
+            "type": "string",
+            "example": "Internet Service Provider Corp",
+            "description": "The name of the organization that is the owner of IP address or address block."
+          },
+          "piercedAddress": {
+            "type": "string",
+            "example": "10.0.0.1",
+            "description": "If the device was using a proxy and we were able to pierce the proxy to discover the original device's IP address, contains the device's IP address. If the proxy was not pierced, this property will not be returned."
+          },
+          "piercedOrganization": {
+            "type": "string",
+            "example": "Corporate Network Inc",
+            "description": "The name of the organization that is the owner of IP address or address block."
+          }
+        }
+      },
+      "ItemQuantity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The unique identifier of the item that was specified in the `items` property of this order that was paid for in this transaction."
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32",
+            "example": 3,
+            "description": "The quantity of this item that were paid for in this transaction."
+          }
+        }
+      },
+      "Links": {
+        "type": "object",
+        "properties": {
+          "viewOrderUrl": {
+            "type": "string"
+          },
+          "requestRefundUrl": {
+            "type": "string"
+          },
+          "buyAgainUrl": {
+            "type": "string"
+          },
+          "writeReviewUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "ListFieldType": {
+        "type": "object",
+        "properties": {
+          "paymentFraud": {
+            "$ref": "#/components/schemas/ListFieldType.PF"
+          },
+          "accountProtection": {
+            "$ref": "#/components/schemas/ListFieldType.AP"
+          },
+          "identityProofing": {
+            "$ref": "#/components/schemas/ListFieldType.IDP"
+          },
+          "appRisk": {
+            "$ref": "#/components/schemas/ListFieldType.APP"
+          }
+        }
+      },
+      "ListFieldType.AP": {
+        "type": "string",
+        "enum": [
+          "AP_USER_ID",
+          "AP_USERNAME",
+          "AP_USER_TYPE",
+          "AP_EMAIL",
+          "AP_URL",
+          "AP_SESSION_ID",
+          "AP_DEVICE_ID",
+          "AP_USER_IP_ADDRESS",
+          "AP_DEVICE_COUNTRY",
+          "AP_IP_ORG",
+          "AP_BROWSER",
+          "AP_DEVICE_RESOLUTION",
+          "AP_CARRIER",
+          "AP_OPERATING_SYSTEM"
+        ]
+      },
+      "ListFieldType.APP": {
+        "type": "string",
+        "enum": [
+          "APP_DEVICE_COUNTRY",
+          "APP_ORIGIN_EMAIL",
+          "APP_DESTINATION_EMAIL",
+          "APP_ORIGIN_CUSTOMER_ID",
+          "APP_DESTINATION_CUSTOMER_ID",
+          "APP_ORIGIN_ACCOUNT_NUMBER",
+          "APP_DESTINATION_ACCOUNT_NUMBER",
+          "APP_ORIGIN_FIRST_NAME",
+          "APP_DESTINATION_FIRST_NAME",
+          "APP_ORIGIN_BUSINESS_ID",
+          "APP_DESTINATION_BUSINESS_ID",
+          "APP_ORIGIN_BUSINESS_NAME",
+          "APP_DESTINATION_BUSINESS_NAME",
+          "APP_ORIGIN_PHONE_NUMBER",
+          "APP_DESTINATION_PHONE_NUMBER",
+          "APP_ORIGIN_GOVERNMENT_ID",
+          "APP_DESTINATION_GOVERNMENT_ID",
+          "APP_DESTINATION_ACCOUNT_KEY"
+        ]
+      },
+      "ListFieldType.IDP": {
+        "type": "string",
+        "enum": [
+          "IDP_USER_ID",
+          "IDP_USER_TYPE",
+          "IDP_USERNAME",
+          "IDP_SESSION_ID",
+          "IDP_EMAIL",
+          "IDP_PHONE",
+          "IDP_APPLICANT_ADDRESS",
+          "IDP_CUSTOMER_IDENTIFIER",
+          "IDP_DEVICE_ID",
+          "IDP_USER_IP_ADDRESS",
+          "IDP_DEVICE_COUNTRY",
+          "IDP_IP_ORG"
+        ]
+      },
+      "ListFieldType.PF": {
+        "type": "string",
+        "enum": [
+          "PF_DEVICE_ID",
+          "PF_USER_IP_ADDRESS",
+          "PF_PAYMENT_TOKEN",
+          "PF_BILLING_ADDRESS",
+          "PF_SHIPPING_ADDRESS",
+          "PF_DEVICE_COUNTRY",
+          "PF_BILLING_EMAIL",
+          "PF_SHIPPING_EMAIL",
+          "PF_USER_ID",
+          "PF_USERNAME",
+          "PF_IP_ORG",
+          "PF_CUSTOMER_NAME",
+          "PF_CUSTOMER_ID",
+          "PF_BILLING_PHONE",
+          "PF_SHIPPING_PHONE",
+          "PF_BIN_PLUS_FOUR",
+          "PF_PRODUCT_CATEGORY",
+          "PF_PRODUCT_SKU"
+        ]
+      },
+      "Loyalty": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The unique identifier for the loyalty transaction. Uniqueness for this property is not enforced."
+          },
+          "description": {
+            "type": "string",
+            "example": "Pizza Points",
+            "description": "A description of the loyalty program being applied."
+          },
+          "credit": {
+            "$ref": "#/components/schemas/Credit"
+          }
+        }
+      },
+      "Merchant": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "storeName": {
+            "type": "string"
+          },
+          "websiteUrl": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "contactEmail": {
+            "type": "string"
+          },
+          "contactPhoneNumber": {
+            "type": "string"
+          }
+        }
+      },
+      "Note": {
+        "type": "object",
+        "properties": {
+          "agentActor": {
+            "$ref": "#/components/schemas/AgentAlt"
+          },
+          "note": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "int64"
+          },
+          "isAutomated": {
+            "type": "boolean"
+          }
+        }
+      },
+      "NullValue": {
+        "type": "string"
+      },
+      "Order.Fulfillment": {
+        "type": "object",
+        "properties": {
+          "fulfillmentId": {
+            "type": "string"
+          },
+          "merchantFulfillmentId": {
+            "type": "string"
+          },
+          "shipping": {
+            "$ref": "#/components/schemas/Order.Shipping"
+          },
+          "status": {
+            "type": "string"
+          },
+          "accessUrl": {
+            "type": "string"
+          },
+          "digitalDownloaded": {
+            "type": "boolean"
+          },
+          "downnloadDeviceIp": {
+            "type": "string"
+          }
+        }
+      },
+      "Order.Payment": {
+        "type": "object",
+        "properties": {
+          "cardBrand": {
+            "type": "string",
+            "example": "visa",
+            "description": "Indicates the brand of card (i.e., the card network) that the transaction occurred on. Must be one of these enumerated values:\namericanexpress\ndiscover\nlegacy\nmastercard\nvisa"
+          },
+          "type": {
+            "type": "string"
+          },
+          "paymentToken": {
+            "type": "string"
+          },
+          "bin": {
+            "type": "string"
+          },
+          "last4": {
+            "type": "string"
+          },
+          "issuingOrganization": {
+            "type": "string"
+          },
+          "expirationMonth": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "expirationYear": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Order.Shipping": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "trackingNumber": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "shippedDateTime": {
+            "type": "string"
+          },
+          "deliveredDateTime": {
+            "type": "string"
+          }
+        }
+      },
+      "Order.Transaction": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "string",
+            "example": "B2C3D4F6G7H8J10K#0"
+          },
+          "merchantTransactionId": {
+            "type": "string"
+          },
+          "payment": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order.Payment"
+            },
+            "description": "An object containing the properties of the specific type of payment that was used for this transaction."
+          },
+          "processorMerchantId": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPatchBody": {
+        "type": "object",
+        "properties": {
+          "merchantOrderId": {
+            "type": "string"
+          },
+          "deviceSessionId": {
+            "type": "string"
+          },
+          "riskInquiry": {
+            "$ref": "#/components/schemas/OrderPatchBody.RiskInquiry"
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPatchBody.Transaction"
+            }
+          },
+          "fulfillment": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPatchBody.Fulfillment"
+            }
+          },
+          "merchant": {
+            "$ref": "#/components/schemas/Merchant"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPatchBody.Items"
+            }
+          },
+          "advertising": {
+            "$ref": "#/components/schemas/Advertising"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "userIp": {
+            "type": "string"
+          },
+          "merchantCategoryCode": {
+            "type": "integer",
+            "format": "int32",
+            "example": "5942",
+            "description": "The Merchant Category Code assigned to the merchant that classifies specific categories based on the type of business, trade or services supplied in the ISO 18245 format."
+          }
+        }
+      },
+      "OrderPatchBody.AuthorizationStatus": {
+        "type": "object",
+        "properties": {
+          "authResult": {
+            "$ref": "#/components/schemas/Authorization.Authorization"
+          },
+          "verificationResponse": {
+            "$ref": "#/components/schemas/VerificationResponse"
+          },
+          "gateway": {
+            "$ref": "#/components/schemas/OrderPatchBody.Gateway"
+          },
+          "processorAuthCode": {
+            "type": "string"
+          },
+          "acquirerReferenceNumber": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPatchBody.Fulfillment": {
+        "type": "object",
+        "properties": {
+          "fulfillmentId": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "Unique identifier of the fulfillment that is being updated."
+          },
+          "status": {
+            "type": "string",
+            "example": "FULFILLED",
+            "description": "A string of an enumeration of statuses of the current status of the fulfillment.\nEnumeration values:\n\"PENDING”\n”UNFULFILLED”\n”ON_HOLD”\n”FULFILLED”\n”SCHEDULED”\n”PARTIALLY_FULFILLED”\n”DELAYED”\n”CANCELED”"
+          },
+          "accessUrl": {
+            "type": "string",
+            "example": "https://example.com/digitalgood/1213901281290",
+            "description": "A string containing the URL the customer needs to visit to retrieve the digital good. For example: \"https://example.com/digitalgood/1213901281290\""
+          },
+          "shipping": {
+            "$ref": "#/components/schemas/k360common.v1.Shipping"
+          },
+          "digitalDownloaded": {
+            "type": "boolean",
+            "example": true,
+            "description": "Indicates whether a digital purchase has been fulfilled (i.e.: downloaded (true) or not (false))."
+          },
+          "downloadDeviceIp": {
+            "type": "string",
+            "example": "192.168.1.27",
+            "description": "The IP address of the device that was used to download the digital purchase in dotted decimal notation as identified by the customer/merchant."
+          },
+          "merchantFulfillmentId": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPatchBody.Gateway": {
+        "type": "object",
+        "properties": {
+          "response": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPatchBody.Items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "recurring": {
+            "$ref": "#/components/schemas/RecurringDetails"
+          }
+        }
+      },
+      "OrderPatchBody.Reversals": {
+        "type": "object",
+        "properties": {
+          "voidedAmount": {
+            "type": "string",
+            "format": "uint64"
+          },
+          "voidedDateTime": {
+            "type": "string"
+          },
+          "refundAmount": {
+            "type": "string",
+            "format": "uint64"
+          },
+          "rma": {
+            "$ref": "#/components/schemas/OrderPatchBody.Rma"
+          }
+        }
+      },
+      "OrderPatchBody.RiskInquiry": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/PaymentsDecision.PaymentsDecision"
+          },
+          "reasonCode": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPatchBody.Rma": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPatchBody.Transaction": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "string"
+          },
+          "payment": {
+            "$ref": "#/components/schemas/k360common.v1.Payment"
+          },
+          "authorizationStatus": {
+            "$ref": "#/components/schemas/OrderPatchBody.AuthorizationStatus"
+          },
+          "processorMerchantId": {
+            "type": "string"
+          },
+          "reversals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPatchBody.Reversals"
+            }
+          },
+          "acquisitionDate": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPostBody": {
+        "type": "object",
+        "properties": {
+          "merchantOrderId": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The merchant-provided unique identifier for this order. Uniqueness for this property is not enforced."
+          },
+          "channel": {
+            "type": "string",
+            "example": "ACME_IOS_APP",
+            "description": "Unique identifier of the website or app from where the order originated."
+          },
+          "deviceSessionId": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "Unique identifier for the customer's end-user's session on the site/app. Must be the same session ID used in the device data collection from the client-side Kount SDK. Uniqueness for this property is not enforced, but customers should provide unique values."
+          },
+          "creationDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-08-24T14:15:22Z",
+            "description": "The date and time that the order was placed.",
+            "pattern": "YYYY-MM-DD'T'hh:mm:ss.fff'Z'"
+          },
+          "userIp": {
+            "type": "string",
+            "format": "ipv4",
+            "example": "192.168.0.1",
+            "description": "The customer/merchant's end-user's IPv4 address (in dotted decimal notation), as identified by the customer/merchant."
+          },
+          "account": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/v1.Item"
+            },
+            "description": "Shopping cart data array of objects representing each item (separate SKU with quantity) in the order."
+          },
+          "fulfillment": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fulfillment"
+            },
+            "description": "An array of data properties about the fulfillment of the order."
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/k360common.v1.Transaction"
+            },
+            "description": "An array containing the properties of the payment transactions made for the order."
+          },
+          "promotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Promotion"
+            },
+            "description": "An array containing all of the promotions applied to this order."
+          },
+          "loyalty": {
+            "$ref": "#/components/schemas/Loyalty"
+          },
+          "customFields": {
+            "type": "object",
+            "example": {
+              "keyNumber": 42,
+              "keyBoolean": true,
+              "keyString": "value",
+              "keyDate": "2023-03-30T15:41:58Z"
+            },
+            "description": "An object that allows passing in Custom Fields. Each key is the custom field's name as a string (max length: 32 characters). Each value is the custom field’s value as a date, boolean, string (max length: 256 characters), or number. Supported date format is RFC 3339 (ex: 2023-03-30T15:41:58Z). No object or array values are allowed."
+          },
+          "merchantCategoryCode": {
+            "type": "integer",
+            "format": "Integer",
+            "example": "5942",
+            "description": "The Merchant Category Code assigned to the merchant that classifies the into specific categories based on the type of business, trade or services supplied in the ISO 18245 format."
+          },
+          "merchant": {
+            "$ref": "#/components/schemas/Merchant"
+          },
+          "advertising": {
+            "$ref": "#/components/schemas/Advertising"
+          },
+          "links": {
+            "$ref": "#/components/schemas/Links"
+          },
+          "riskInquiry": {
+            "$ref": "#/components/schemas/OrderPostBody.RiskInquiry"
+          }
+        },
+        "required": [
+          "merchantOrderId"
+        ]
+      },
+      "OrderPostBody.Device": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "OrderPostBody.RiskInquiry": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "$ref": "#/components/schemas/OrderPostBody.Device"
+          }
+        }
+      },
+      "PaymentsDecision.PaymentsDecision": {
+        "type": "string",
+        "enum": [
+          "APPROVE",
+          "DECLINE",
+          "REVIEW"
+        ]
+      },
+      "Person": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/k360common.v1.Name"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "example": "+12081234567",
+            "description": "The phone number of the person the order is being shipped to in the E.123 standard format.\nFulfillment Classes: All"
+          },
+          "emailAddress": {
+            "type": "string",
+            "format": "email",
+            "example": "john.doe@example.com",
+            "description": "The email address of the person the order is shipped to.\nFulfillment Classes: All"
+          },
+          "address": {
+            "$ref": "#/components/schemas/k360common.v1.Address"
+          },
+          "dateOfBirth": {
+            "type": "string"
+          }
+        }
+      },
+      "PhysicalAttributes": {
+        "type": "object",
+        "properties": {
+          "color": {
+            "type": "string",
+            "example": "Midnight Purple",
+            "description": "The color of the item, when there are different color options."
+          },
+          "size": {
+            "type": "string",
+            "example": "XL",
+            "description": "The size of the item, when there are different size options"
+          },
+          "weight": {
+            "type": "string",
+            "example": "5 lbs.",
+            "description": "The item's weight and units."
+          },
+          "height": {
+            "type": "string",
+            "example": "12 in.",
+            "description": "The item's height and units."
+          },
+          "width": {
+            "type": "string",
+            "example": "6 in.",
+            "description": "The item's width and units."
+          },
+          "depth": {
+            "type": "string",
+            "example": "36 cm",
+            "description": "The item's depth and units."
+          }
+        }
+      },
+      "PolicyManagement": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/PaymentsDecision.PaymentsDecision"
+          },
+          "setExecuted": {
+            "$ref": "#/components/schemas/PolicyManagement.SetExecuted"
+          },
+          "segmentExecuted": {
+            "$ref": "#/components/schemas/PolicyManagement.SegmentExecuted"
+          },
+          "policiesExecuted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/commerceorchestrator.v2.PolicyExecuted"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tagWeights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PolicyManagement.TagWeight"
+            }
+          },
+          "set": {
+            "$ref": "#/components/schemas/v2.Set"
+          },
+          "segment": {
+            "$ref": "#/components/schemas/v2.Segment"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvaluateEventAction"
+            }
+          }
+        }
+      },
+      "PolicyManagement.SegmentExecuted": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PolicyManagement.SetExecuted": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "PolicyManagement.TagWeight": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weight": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Promotion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "BOGO10",
+            "description": "The merchant-provided identifier for the promotion. Uniqueness for this property is not enforced."
+          },
+          "description": {
+            "type": "string",
+            "example": "Buy one, get one 10% off",
+            "description": "The merchant-provided promotion description."
+          },
+          "status": {
+            "type": "string",
+            "example": "accepted",
+            "description": "The merchant-provided promotion status."
+          },
+          "statusReason": {
+            "type": "string",
+            "example": "Promotion cannot be combined.",
+            "description": "The merchant-provided promotion status reason."
+          },
+          "discount": {
+            "$ref": "#/components/schemas/Discount"
+          },
+          "credit": {
+            "$ref": "#/components/schemas/Credit"
+          }
+        }
+      },
+      "RecurringDetails": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "initialBillingAmount": {
+            "type": "string",
+            "format": "uint64"
+          },
+          "periodBillingAmount": {
+            "type": "string",
+            "format": "uint64"
+          },
+          "period": {
+            "type": "string"
+          },
+          "externalSubscriptionId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "nextBillingDate": {
+            "type": "string"
+          },
+          "nextBillingProduct": {
+            "$ref": "#/components/schemas/RecurringDetails.NextBillingProduct"
+          },
+          "billingCycle": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "RecurringDetails.NextBillingProduct": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "Reversal": {
+        "type": "object",
+        "properties": {
+          "voidedAmount": {
+            "type": "string",
+            "format": "uint64"
+          },
+          "voidedDateTime": {
+            "type": "string"
+          },
+          "refundAmount": {
+            "type": "string",
+            "format": "uint64"
+          },
+          "rma": {
+            "$ref": "#/components/schemas/Reversal.Rma"
+          }
+        }
+      },
+      "Reversal.Rma": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          }
+        }
+      },
+      "ReversalsUpdate": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string"
+          },
+          "chargeback": {
+            "$ref": "#/components/schemas/ReversalsUpdate.Chargeback"
+          },
+          "refund": {
+            "$ref": "#/components/schemas/ReversalsUpdate.Refund"
+          },
+          "fraudReportType": {
+            "$ref": "#/components/schemas/FraudReportType"
+          }
+        }
+      },
+      "ReversalsUpdate.Chargeback": {
+        "type": "object",
+        "properties": {
+          "isChargeback": {
+            "type": "boolean"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "reasonCode": {
+            "type": "string"
+          },
+          "cardType": {
+            "type": "string"
+          }
+        }
+      },
+      "ReversalsUpdate.Refund": {
+        "type": "object",
+        "properties": {
+          "isRefund": {
+            "type": "boolean"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "dateTime": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "gatewayReceipt": {
+            "type": "string"
+          }
+        }
+      },
+      "ReversalsUpdateError": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "RiskInquiry": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/PaymentsDecision.PaymentsDecision"
+          },
+          "omniscore": {
+            "type": "number",
+            "format": "float",
+            "example": "99.9",
+            "description": "A number between 0 and 100 indicating the machine-learning model's evaluation of the transaction risk. The higher the score, the safer the transaction was evaluated to be."
+          },
+          "persona": {
+            "$ref": "#/components/schemas/v2.Persona"
+          },
+          "device": {
+            "$ref": "#/components/schemas/commerceorchestrator.v2.Device"
+          },
+          "segmentExecuted": {
+            "$ref": "#/components/schemas/v2.SegmentExecuted"
+          },
+          "email": {
+            "$ref": "#/components/schemas/v2.InsightsResponse"
+          },
+          "policyManagement": {
+            "$ref": "#/components/schemas/PolicyManagement"
+          },
+          "reasonCode": {
+            "type": "string",
+            "example": "FraudATO",
+            "description": "Customer defined codes to explain transaction history."
+          }
+        }
+      },
+      "SourceCrm": {
+        "type": "string",
+        "enum": [
+          "SOURCE_CRM_AUTHNET",
+          "SOURCE_CRM_BRAINTREE",
+          "SOURCE_CRM_CHARGIFY",
+          "SOURCE_CRM_CLOUD7",
+          "SOURCE_CRM_INFUSIONSOFT",
+          "SOURCE_CRM_KONNEKTIVE",
+          "SOURCE_CRM_KOUNT_COMMAND",
+          "SOURCE_CRM_LIME_LIGHT",
+          "SOURCE_CRM_NMI",
+          "SOURCE_CRM_ORDERAPI2",
+          "SOURCE_CRM_REBILLY",
+          "SOURCE_CRM_ROCKETGATE",
+          "SOURCE_CRM_SHOPIFY",
+          "SOURCE_CRM_STRIPE"
+        ]
+      },
+      "Store": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "A string containing the merchant-provided unique identifier for the store. Uniqueness for this property is not enforced."
+          },
+          "name": {
+            "type": "string",
+            "example": "10th & Main Acme Inc.",
+            "description": "A string containing the human-readable name of the store."
+          },
+          "address": {
+            "$ref": "#/components/schemas/k360common.v1.Address"
+          }
+        }
+      },
+      "Tax": {
+        "type": "object",
+        "properties": {
+          "isTaxable": {
+            "type": "boolean",
+            "description": "A boolean indicating whether the order is taxable (true) or not (false)."
+          },
+          "taxableCountryCode": {
+            "type": "string",
+            "example": "US",
+            "description": "The country code of the taxable country in the ISO-3166 format."
+          },
+          "taxAmount": {
+            "type": "string",
+            "format": "uint64",
+            "example": "327",
+            "description": "The amount that was charged in taxes for this order in the currency's lowest denomination. For example, the lowest denomination in USD is the penny, so $1.00 has a \"total\" of \"100\". The total must be a natural number, which includes \"0\"."
+          },
+          "outOfStateTaxAmount": {
+            "type": "string",
+            "format": "uint64",
+            "example": "54",
+            "description": "The amount that was charged in out-of-state taxes for this order in the currency's lowest denomination. This amount should be included in the taxAmount property. For example, the lowest denomination in USD is the penny, so $1.00 has a \"total\" of \"100\". The total must be a natural number, which includes \"0\"."
+          }
+        }
+      },
+      "Verification.Verification": {
+        "type": "string",
+        "enum": [
+          "MATCH",
+          "NO_MATCH",
+          "UNKNOWN"
+        ]
+      },
+      "VerificationResponse": {
+        "type": "object",
+        "properties": {
+          "cvvStatus": {
+            "$ref": "#/components/schemas/Verification.Verification"
+          },
+          "avsStatus": {
+            "$ref": "#/components/schemas/AVS.AVS"
+          }
+        }
+      },
+      "commerceorchestrator.v2.BatchUpdateReversalsRequest": {
+        "type": "object",
+        "properties": {
+          "reversalsUpdates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReversalsUpdate"
+            }
+          }
+        }
+      },
+      "commerceorchestrator.v2.BatchUpdateReversalsResponse": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReversalsUpdateError"
+            }
+          }
+        }
+      },
+      "commerceorchestrator.v2.Device": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "7363b8ae6b2247b99f5d56fc81102254",
+            "description": "The unique identifier that was generated by Kount for the device."
+          },
+          "collectionDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2021-03-02T19:01:37Z",
+            "description": "The date/time when the device collection began. Supported date/time format is RFC 3339.",
+            "pattern": "YYYY-MM-DD'T'hh:mm:ss.fff'Z'"
+          },
+          "browser": {
+            "type": "string",
+            "example": "Chrome 106.0.0.0",
+            "description": "The name and the version number of the browser that was used (if any) that the end user used to place the order."
+          },
+          "deviceAttributes": {
+            "$ref": "#/components/schemas/commerceorchestrator.v2.DeviceAttributes"
+          },
+          "location": {
+            "$ref": "#/components/schemas/commerceorchestrator.v2.Location"
+          },
+          "tor": {
+            "type": "boolean",
+            "description": "A boolean indicating whether the IP address is listed as a Tor node."
+          }
+        }
+      },
+      "commerceorchestrator.v2.DeviceAttributes": {
+        "type": "object",
+        "properties": {
+          "os": {
+            "type": "string",
+            "example": "Android 9.0.0",
+            "description": "The operating system that was running on the device when the order was placed."
+          },
+          "firstSeenDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2021-03-02T19:01:37Z",
+            "description": "The date/time when this device was first seen in the Kount 360 network. Useful to understand whether this is a device with a long history. Supported date/time format is RFC 3339.",
+            "pattern": "YYYY-MM-DD'T'hh:mm:ss.fff'Z'"
+          },
+          "language": {
+            "type": "string",
+            "example": "Chrome 106.0.0.0",
+            "description": "The language that the operating system or app had set at the time the order was placed."
+          },
+          "timezoneOffset": {
+            "type": "integer",
+            "format": "int32",
+            "example": "60",
+            "description": "The offset for the device local time zone when compared to GMT (in minutes)."
+          },
+          "mobileSdkType": {
+            "type": "string",
+            "example": "Android App SDK",
+            "description": "Which Kount SDK was used during the collection process, either iOS or Android."
+          },
+          "cookiesEnabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether cookies were enabled in the browser (true) or not (false). Will also be false if it's not applicable, for example, if it is a mobile app."
+          },
+          "screenResolution": {
+            "type": "string",
+            "example": "1080x1920",
+            "description": "The resolution of the device's screen as the height by the width in number of pixels, delimited by an \"x\", for example: \"1080x1920\". If there is no screen, this value will not be returned."
+          },
+          "ip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ip"
+            },
+            "description": "The properties of the IP addresses associated with this device."
+          },
+          "localTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2021-03-02T19:01:37Z",
+            "description": "The time local to the device's location as reported by the device, provided in the RFC 3339 date/time format."
+          },
+          "userAgent": {
+            "type": "string",
+            "example": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "description": "The user agent string from the HTTP header of the device collection."
+          }
+        }
+      },
+      "commerceorchestrator.v2.GetOrderResponse": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "order": {
+            "$ref": "#/components/schemas/GetOrderResponse.Order"
+          }
+        }
+      },
+      "commerceorchestrator.v2.Location": {
+        "type": "object",
+        "properties": {
+          "areaCode": {
+            "type": "string",
+            "example": "555",
+            "description": "A string containing the three-digit US Area Code of the device during collection (based on an IP address match from Neustar)."
+          },
+          "city": {
+            "type": "string",
+            "example": "Boise",
+            "description": "The name of the city where the device was reportedly located when the order was placed."
+          },
+          "country": {
+            "type": "string",
+            "example": "United States of America",
+            "description": "The name of the country where the device was reportedly located when the order was placed."
+          },
+          "countryCode": {
+            "type": "string",
+            "example": "US",
+            "description": "The country code where the device was reportedly located when the order was placed in the ISO-3166 format."
+          },
+          "latitude": {
+            "type": "number",
+            "format": "float",
+            "example": "44.8729",
+            "description": "A floating point number of the latitude where the device was reportedly located when the order was placed."
+          },
+          "longitude": {
+            "type": "number",
+            "format": "float",
+            "example": "-120.3456",
+            "description": "A floating point number of the longitude where the device was reportedly located when the order was placed"
+          },
+          "postalCode": {
+            "type": "string",
+            "example": "90210",
+            "description": "A string containing the postal code where the device was reportedly located when the order was placed."
+          },
+          "region": {
+            "type": "string",
+            "example": "Oregon",
+            "description": "The name of the state or province where the device was reportedly located when the order was placed."
+          },
+          "regionCode": {
+            "type": "string",
+            "example": "ID",
+            "description": "The short code for the state or province where the device was reportedly located when the order was placed."
+          },
+          "localeCountryCode": {
+            "type": "string",
+            "example": "US",
+            "description": "The country code reported by the device's locale setting in the HTTP headers, in the ISO-3166 format. For example, \"US\"."
+          }
+        }
+      },
+      "commerceorchestrator.v2.Order": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "example": "B2C3D4F6G7H8J10K",
+            "description": "Unique identifier of the order so the order can be queried and referenced in other contexts."
+          },
+          "merchantOrderId": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The merchant-provided unique identifier for this order. Uniqueness for this property is not enforced."
+          },
+          "channel": {
+            "type": "string",
+            "example": "ACME_IOS_APP",
+            "description": "Unique identifier of the website or app from where the order originated."
+          },
+          "deviceSessionId": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "Unique identifier for the customer's end-user's session on the site/app. Must be the same session ID used in the device data collection from the client-side Kount SDK. Uniqueness for this property is not enforced, but customers should provide unique values."
+          },
+          "creationDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2019-08-24T14:15:22Z",
+            "description": "The date and time that the order was placed.",
+            "pattern": "YYYY-MM-DD'T'hh:mm:ss.fff'Z'"
+          },
+          "riskInquiry": {
+            "$ref": "#/components/schemas/RiskInquiry"
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order.Transaction"
+            }
+          },
+          "fulfillment": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order.Fulfillment"
+            }
+          }
+        }
+      },
+      "commerceorchestrator.v2.Outcome": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "guidance",
+            "description": "The type of the outcome."
+          },
+          "value": {
+            "type": "string",
+            "example": "Approve",
+            "description": "the value of the outcome."
+          }
+        }
+      },
+      "commerceorchestrator.v2.PolicyExecuted": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "12345678-1234-1234-1234-123456789012",
+            "description": "The unique ID of the policy."
+          },
+          "name": {
+            "type": "string",
+            "example": "Policy for Catching Fraud",
+            "description": "The name of the policy."
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/commerceorchestrator.v2.Outcome"
+          }
+        }
+      },
+      "commerceorchestrator.v2.UpdateOrderResponse": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string"
+          },
+          "merchantOrderId": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "deviceSessionId": {
+            "type": "string"
+          },
+          "creationDateTime": {
+            "type": "string"
+          }
+        }
+      },
+      "k360common.v1.Address": {
+        "type": "object",
+        "properties": {
+          "line1": {
+            "type": "string",
+            "example": "12345 MyStreet Ave",
+            "description": "The first line of the address."
+          },
+          "line2": {
+            "type": "string",
+            "example": "Suite 256",
+            "description": "The second line of the address."
+          },
+          "city": {
+            "type": "string",
+            "example": "Poplar Bluff",
+            "description": "The city of the address."
+          },
+          "region": {
+            "type": "string",
+            "example": "CO",
+            "description": "The state or province of the address."
+          },
+          "countryCode": {
+            "type": "string",
+            "example": "US",
+            "description": "The country code of the address in the ISO-3166 format."
+          },
+          "postalCode": {
+            "type": "string",
+            "example": "63901-0000",
+            "description": "The postal code of the address."
+          }
+        }
+      },
+      "k360common.v1.ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "correlationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique event identifier throughout Kount systems",
+            "title": "x-correlation-id"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorResponse.ErrorObject"
+          }
+        }
+      },
+      "k360common.v1.Name": {
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": "string",
+            "example": "William",
+            "description": "The first name of the person."
+          },
+          "preferred": {
+            "type": "string",
+            "example": "Bill",
+            "description": "The name the person would like to be addressed by."
+          },
+          "family": {
+            "type": "string",
+            "example": "Andrade",
+            "description": "The family name of the person."
+          },
+          "middle": {
+            "type": "string",
+            "example": "Alexander",
+            "description": "The middle name of the person."
+          },
+          "prefix": {
+            "type": "string",
+            "example": "Ms.",
+            "description": "The prefix of the name of the person."
+          },
+          "suffix": {
+            "type": "string",
+            "example": "III",
+            "description": "The suffix of the name of the person."
+          }
+        }
+      },
+      "k360common.v1.Payment": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "CREDIT_CARD",
+            "description": "Payment Type submitted by merchant:\nAPAY - Apple Pay\nCARD - Card\nCREDIT_CARD - Credit Card\nDEBIT_CARD - Debit Card\nPYPL - PayPal\nCHEK - Check\nNONE - None\nTOKEN - Token provided from payment processor\nGDMP - Green Dot Money Pack\nGOOG - Google Checkout\nBLML - Bill Me Later\nGIFT - Gift Card\nBPAY - BPAY\nNETELLER - Neteller\nGIROPAY - GiroPay\nELV - ELV\nMERCADE_PAGO - Mercade Pago\nSEPA - Single Euro Payments Area\nINTERAC - Interac\nCARTE_BLEUE - Carte Bleue\nPOLI - POLi\nSKRILL - Skrill/Moneybookers\nSOFORT - Sofort\nAMZN - Amazon Pay\nSAMPAY - Samsung Pay\nALIPAY - AliPay\nWCPAY - WeChat Pay\nCRYPTO - Crypto Payments\nKLARNA - Klarna\nAFTRPAY - Afterpay\nAFFIRM - Affirm\nSPLIT - Splitit\nFBPAY - Facebook Pay\nCASH - Cash Payment"
+          },
+          "paymentToken": {
+            "type": "string",
+            "description": "The payment token submitted by the merchant for the order (credit card, payer ID, routing/transit, MICR, and account number).\nThe payment token is hashed with salted SHA256.\nIf paymentType is set to \"NONE\" then the paymentToken value should be left empty.\nPOST-AUTH CALLS ONLY – If the credit card information is not available and a tokenized value is returned from the payment processor, set paymentType=\"TOKEN\" and send the token returned from the payment processor in the paymentToken field."
+          },
+          "bin": {
+            "type": "string",
+            "example": "483312",
+            "description": "The Bank Identification Number. Made up of the first six or eight digits of a credit or debit card.",
+            "pattern": "^.{0,8}$"
+          },
+          "last4": {
+            "type": "string",
+            "example": "1111",
+            "description": "The last 4 digits of the payment token.",
+            "pattern": "^.{0,4}$"
+          },
+          "cardBrand": {
+            "type": "string"
+          },
+          "issuingOrganization": {
+            "type": "string"
+          },
+          "expirationMonth": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "expirationYear": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "k360common.v1.Shipping": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "format": "uint64",
+            "example": "893",
+            "description": "The total amount of the shipping cost in its lowest denomination. For example, the lowest denomination in USD is the penny, so $1.00 has a \"total\" of \"100\". The total must be a natural number, which includes \"0\"."
+          },
+          "provider": {
+            "type": "string",
+            "example": "FEDEX",
+            "description": "The service used to deliver the order to the recipient. If the merchant fulfills the order itself, should have the value \"FBM\" (fulfilled by merchant)."
+          },
+          "trackingNumber": {
+            "type": "string",
+            "example": "TBA056059680404",
+            "description": "String of the tracking number from the shipping provider for shipped goods."
+          },
+          "method": {
+            "type": "string",
+            "example": "EXPRESS",
+            "description": "A string from an enumeration of types of shipping methods used to deliver the goods to the recipient.\nTypes: \"STANDARD\", \"EXPRESS\", \"SAME_DAY\", \"NEXT_DAY\", \"SECOND_DAY\""
+          },
+          "shippedDateTime": {
+            "type": "string"
+          },
+          "deliveredDateTime": {
+            "type": "string"
+          }
+        }
+      },
+      "k360common.v1.Transaction": {
+        "type": "object",
+        "properties": {
+          "processor": {
+            "type": "string",
+            "example": "ADYEN",
+            "description": "The name of the payment processor that processed the transaction. E.g.: \"PayPal\""
+          },
+          "processorMerchantId": {
+            "type": "string",
+            "example": "5206080947171696",
+            "description": "A unique identification number attached to a business that tells the payment processing systems involved in a transaction where to send which funds. Uniqueness for this property is not enforced. The format is processor specific, but is typically a 16-digit number."
+          },
+          "payment": {
+            "$ref": "#/components/schemas/k360common.v1.Payment"
+          },
+          "subtotal": {
+            "type": "string",
+            "format": "uint64",
+            "example": "1000",
+            "description": "The total amount of the order without shipping and tax included in its lowest denomination. For example, the lowest denomination in USD is the penny, so $1.00 has a \"total\" of \"100\". The total must be a natural number, which includes \"0\"."
+          },
+          "orderTotal": {
+            "type": "string",
+            "format": "uint64",
+            "example": "100",
+            "description": "The total amount of currency in the transaction in its lowest denomination. For example, the lowest denomination in USD is the penny, so $1.00 has a \"total\" of \"100\". The total must be a natural number, which includes \"0\"."
+          },
+          "currency": {
+            "type": "string",
+            "example": "USD",
+            "description": "The three-letter ISO-4217 code of the currency used in the transaction. If a code is not provided, it defaults to \"USD\"",
+            "pattern": "^.{0,3}$"
+          },
+          "tax": {
+            "$ref": "#/components/schemas/Tax"
+          },
+          "billedPerson": {
+            "$ref": "#/components/schemas/Person"
+          },
+          "transactionStatus": {
+            "type": "string",
+            "example": "AUTHORIZED",
+            "description": "A string containing one of an enumeration of statuses the payment may be in as it is processed. Statuses: \"PENDING\", \"AUTHORIZED\", \"REFUSED\", \"CAPTURED\", \"ERROR\", \"EXPIRED\", \"CANCELED\", \"SENT_FOR_REFUND\", \"REFUNDED\", \"REFUND_FAILED\", \"SETTLED\", \"INFORMATION_REQUESTED\", \"INFORMATION_SUPPLIED\", \"CHARGED_BACK\", \"CHARGEBACK_REVERSED\", \"DISPUTE_EXPIRED\", \"DISPUTE_RESERVE_RELEASED\", \"DISPUTED_FUNDS_HELD\", \"DISPUTED_FUNDS_RELEASED\""
+          },
+          "authorizationStatus": {
+            "$ref": "#/components/schemas/AuthorizationStatus"
+          },
+          "merchantTransactionId": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The merchant-provided unique identifier for this transaction. Uniqueness for this property is not enforced."
+          },
+          "items": {
+            "type": "array",
+            "example": [
+              {
+                "id": "d121ea2210434ffc8a90daff9cc97e76",
+                "quantity": 3
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ItemQuantity"
+            },
+            "description": "Indicates which of the items described in the items array were paid for in this transaction, indicated by an item ID and a quantity."
+          },
+          "reversals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reversal"
+            }
+          },
+          "acquisitionDate": {
+            "type": "string"
+          }
+        }
+      },
+      "rpc.Status": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Any"
+            }
+          }
+        }
+      },
+      "v1.Item": {
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": "string",
+            "format": "uint64",
+            "example": "100",
+            "description": "The price of the single item in the lowest currency factor. For example, The lowest currency in USD is pennies, so $1.00 would have the value of \"100\". Must be a natural number including 0."
+          },
+          "description": {
+            "type": "string",
+            "example": "Samsung 46\" LCD HDTV",
+            "description": "The description of the item being purchased."
+          },
+          "name": {
+            "type": "string",
+            "example": "LN46B610",
+            "description": "The name of the item being purchased, typically the SKU."
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32",
+            "example": "1",
+            "description": "The quantity of the item being purchased."
+          },
+          "category": {
+            "type": "string",
+            "example": "TV",
+            "description": "A high level or generalized description of the item added to the shopping cart."
+          },
+          "subCategory": {
+            "type": "string",
+            "example": "OLED TV",
+            "description": "A lower-level or more specific description of the item added to the shopping cart."
+          },
+          "isDigital": {
+            "type": "boolean",
+            "description": "A boolean indicating whether the item being ordered is a physical item or a service (false), or whether it is a digital good or service (true)."
+          },
+          "sku": {
+            "type": "string",
+            "example": "TSH-000-S",
+            "description": "A string containing the item's SKU, when available."
+          },
+          "upc": {
+            "type": "string",
+            "example": "03600029145",
+            "description": "A string containing the item's UPC code, when available."
+          },
+          "brand": {
+            "type": "string",
+            "example": "LG",
+            "description": "The item's brand name."
+          },
+          "url": {
+            "type": "string",
+            "example": "https://www.example.com/store/tsh-000-s",
+            "description": "The URL to the page that describes the item in the merchant's store."
+          },
+          "imageUrl": {
+            "type": "string",
+            "example": "https://www.example.com/store/tsh-000-s/thumbnail.png",
+            "description": "The URL to the item's thumbnail image."
+          },
+          "physicalAttributes": {
+            "$ref": "#/components/schemas/PhysicalAttributes"
+          },
+          "descriptors": {
+            "type": "array",
+            "example": [
+              "halloween",
+              "mask"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of keywords associated with the item."
+          },
+          "id": {
+            "type": "string",
+            "example": "d121ea2210434ffc8a90daff9cc97e76",
+            "description": "The merchant-provided unique item ID of the item in the order. Uniqueness for this property is not enforced."
+          },
+          "isService": {
+            "type": "boolean",
+            "example": true,
+            "description": "A boolean indicating whether the item being ordered is a service (true), or whether it is a digital or physical good (false)."
+          },
+          "recurring": {
+            "$ref": "#/components/schemas/RecurringDetails"
+          },
+          "externalProductId": {
+            "type": "string"
+          }
+        }
+      },
+      "v2.InsightsResponse": {
+        "type": "object",
+        "properties": {
+          "isVerifiedDomain": {
+            "type": "boolean"
+          },
+          "firstSeen": {
+            "type": "string"
+          },
+          "mostRecent": {
+            "type": "string"
+          }
+        }
+      },
+      "v2.Persona": {
+        "type": "object",
+        "properties": {
+          "uniqueCards": {
+            "type": "integer",
+            "format": "int64",
+            "example": "3",
+            "description": "Number of unique payment tokens (payment methods/cards) associated with the persona."
+          },
+          "uniqueDevices": {
+            "type": "integer",
+            "format": "int64",
+            "example": "5",
+            "description": "Number of unique device IDs (browsers/phones) associated with the persona."
+          },
+          "uniqueEmails": {
+            "type": "integer",
+            "format": "int64",
+            "example": "2",
+            "description": "Number of unique email addresses associated with the persona."
+          },
+          "riskiestCountry": {
+            "type": "string",
+            "example": "US",
+            "description": "The riskiest location identified in the merchant-specific Persona cluster in the ISO-3166 format. For example, \"US\". This could include billing, shipping or device location."
+          },
+          "totalBankApprovedOrders": {
+            "type": "integer",
+            "format": "int64",
+            "example": "25",
+            "description": "The sum of all approved orders authorized by the issuing bank in the merchant-specific Persona cluster in the 14 days before the order."
+          },
+          "totalBankDeclinedOrders": {
+            "type": "integer",
+            "format": "int64",
+            "example": "3",
+            "description": "The sum of all orders declined by the issuing bank in the merchant-specific Persona cluster in the 14 days before the order."
+          },
+          "maxVelocity": {
+            "type": "integer",
+            "format": "int64",
+            "example": "12",
+            "description": "The velocity of the floating 6-hour period in the 14 days before the event when the most approved and declined orders occurred in the merchant-specific Persona cluster."
+          },
+          "riskiestRegion": {
+            "type": "string"
+          }
+        }
+      },
+      "v2.Segment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "12345678-1234-1234-1234-123456789012",
+            "description": "The unique ID of the segment that was executed during order evaluation."
+          },
+          "name": {
+            "type": "string",
+            "example": "12345678-1234-1234-1234-123456789012",
+            "description": "The name of the segment that was executed during order evaluation."
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "v2.SegmentExecuted": {
+        "type": "object",
+        "properties": {
+          "segment": {
+            "$ref": "#/components/schemas/v2.Segment"
+          },
+          "policiesExecuted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/commerceorchestrator.v2.PolicyExecuted"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "v2.Set": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Black Friday",
+            "description": "The name of the policy set that was executed to perform the risk inquiry on this order."
+          },
+          "version": {
+            "type": "string",
+            "example": "2023-01-15T10:30:00Z",
+            "description": "The version of the policy set that was executed to perform the risk inquiry on this order in the format of the ISO 8601 date/time when the version was created."
+          }
+        }
+      }
+    }
+  }
+}

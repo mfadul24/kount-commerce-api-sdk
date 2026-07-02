@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         cacheDirectory=".phpunit.cache"
+         executionOrder="depends,defects"
+         failOnWarning="true"
+         failOnNotice="true"
+         colors="true">
+    <testsuites>
+        <testsuite name="unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+    <php>
+        <!-- Set these to run the gated live sandbox smoke test (group "live"):
+        <env name="KOUNT_SANDBOX_CLIENT_ID" value=""/>
+        <env name="KOUNT_SANDBOX_CLIENT_SECRET" value=""/>
+        <env name="KOUNT_SANDBOX_SERVER_URL" value=""/>
+        <env name="KOUNT_SANDBOX_TOKEN_URL" value=""/>
+        -->
+    </php>
+</phpunit>

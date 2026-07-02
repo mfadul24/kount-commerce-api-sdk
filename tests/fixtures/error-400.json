@@ -1,0 +1,7 @@
+{
+    "correlationId": "b1f2b6e0-1111-2222-3333-444455556666",
+    "error": {
+        "code": 400,
+        "message": "merchantOrderId is required"
+    }
+}
