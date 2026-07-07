@@ -11,6 +11,5 @@ return ECSConfig::configure()
         psr12: true,
         arrays: true,
         namespaces: true,
-        strict: true,
         cleanCode: true,
     );
