@@ -221,7 +221,7 @@ Kount's cross-system trace id arrives as the `X-Correlation-Id` response header 
 
 `Kount\Legacy\RisClient` offers familiar `Inquiry` / `Response` semantics on top of the 2.0 pipeline — see [docs/MIGRATION.md](docs/MIGRATION.md) for the full field mapping.
 
-> Upgrading between versions of this SDK? See [docs/UPGRADING.md](docs/UPGRADING.md) — 0.2.0 renamed the model classes (e.g. `V1Item` → `Item`).
+> Upgrading between versions of this SDK? See [docs/UPGRADING.md](docs/UPGRADING.md) for breaking changes and migration steps.
 
 ```php
 use Kount\Legacy\Inquiry;
