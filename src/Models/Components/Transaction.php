@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class K360commonV1Transaction
+class Transaction
 {
     /**
      * @param ?array<ItemQuantity> $items
@@ -25,7 +25,7 @@ class K360commonV1Transaction
         #[SerializedName('processorMerchantId')]
         public ?string $processorMerchantId = null,
         #[SerializedName('payment')]
-        public ?K360commonV1Payment $payment = null,
+        public ?Payment $payment = null,
         /**
          * The total amount of the order without shipping and tax included in its lowest denomination. For example, the lowest denomination in USD is the penny, so $1.00 has a "total" of "100". The total must be a natural number, which includes "0".
          */

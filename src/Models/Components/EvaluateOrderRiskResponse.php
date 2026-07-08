@@ -19,7 +19,7 @@ class EvaluateOrderRiskResponse
         #[SerializedName('version')]
         public ?string $version = null,
         #[SerializedName('order')]
-        public ?CommerceorchestratorV2Order $order = null,
+        public ?Order $order = null,
         /**
          * $warnings
          */

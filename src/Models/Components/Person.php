@@ -13,7 +13,7 @@ class Person
      */
     public function __construct(
         #[SerializedName('name')]
-        public ?K360commonV1Name $name = null,
+        public ?Name $name = null,
         /**
          * The phone number of the person the order is being shipped to in the E.123 standard format.
          *
@@ -29,7 +29,7 @@ class Person
         #[SerializedName('emailAddress')]
         public ?string $emailAddress = null,
         #[SerializedName('address')]
-        public ?K360commonV1Address $address = null,
+        public ?Address $address = null,
         #[SerializedName('dateOfBirth')]
         public ?string $dateOfBirth = null
     ) {

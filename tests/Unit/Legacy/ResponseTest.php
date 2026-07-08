@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Kount\Tests\Unit\Legacy;
 
 use Kount\Legacy\Response;
-use Kount\Models\Components\CommerceorchestratorV2Order;
 use Kount\Models\Components\EvaluateOrderRiskResponse;
+use Kount\Models\Components\Order;
 use Kount\Models\Components\PaymentsDecisionPaymentsDecision;
 use Kount\Models\Components\RiskInquiry;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -18,7 +18,7 @@ final class ResponseTest extends TestCase
     {
         return new Response(new EvaluateOrderRiskResponse(
             version: '0.0.1',
-            order: new CommerceorchestratorV2Order(orderId: 'o-1', riskInquiry: $riskInquiry),
+            order: new Order(orderId: 'o-1', riskInquiry: $riskInquiry),
         ));
     }
 

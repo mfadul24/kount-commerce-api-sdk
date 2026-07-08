@@ -8,15 +8,15 @@ use Kount\Exception\ApiException;
 use Kount\Exception\AuthenticationException;
 use Kount\Exception\InvalidArgumentException;
 use Kount\Exception\MalformedResponseException;
-use Kount\Models\Components\CommerceorchestratorV2BatchUpdateReversalsRequest;
-use Kount\Models\Components\CommerceorchestratorV2BatchUpdateReversalsResponse;
-use Kount\Models\Components\CommerceorchestratorV2GetOrderResponse;
-use Kount\Models\Components\CommerceorchestratorV2UpdateOrderResponse;
+use Kount\Models\Components\BatchUpdateReversalsRequest;
+use Kount\Models\Components\BatchUpdateReversalsResponse;
 use Kount\Models\Components\EvaluateOrderRiskResponse;
+use Kount\Models\Components\GetOrderResponse;
 use Kount\Models\Components\OrderPatchBody;
 use Kount\Models\Components\OrderPostBody;
 use Kount\Models\Components\RpcStatus;
-use Kount\Models\Errors\K360commonV1ErrorResponse;
+use Kount\Models\Components\UpdateOrderResponse;
+use Kount\Models\Errors\ErrorResponse;
 use Kount\Serialization\SerializerFactory;
 use Psr\Http\Message\ResponseInterface;
 
@@ -67,11 +67,11 @@ class Orders
      *
      * @throws Exception\KountException
      */
-    public function get(string $orderId): CommerceorchestratorV2GetOrderResponse
+    public function get(string $orderId): GetOrderResponse
     {
         $response = $this->dispatch('GET', '/v2/orders/' . $this->encodePathSegment($orderId));
 
-        return $this->deserialize($response, CommerceorchestratorV2GetOrderResponse::class);
+        return $this->deserialize($response, GetOrderResponse::class);
     }
 
     /**
@@ -79,11 +79,11 @@ class Orders
      *
      * @throws Exception\KountException
      */
-    public function update(string $orderId, OrderPatchBody $body): CommerceorchestratorV2UpdateOrderResponse
+    public function update(string $orderId, OrderPatchBody $body): UpdateOrderResponse
     {
         $response = $this->dispatch('PATCH', '/v2/orders/' . $this->encodePathSegment($orderId), body: $body);
 
-        return $this->deserialize($response, CommerceorchestratorV2UpdateOrderResponse::class);
+        return $this->deserialize($response, UpdateOrderResponse::class);
     }
 
     /**
@@ -92,11 +92,11 @@ class Orders
      * @throws Exception\KountException
      */
     public function batchUpdateReversals(
-        CommerceorchestratorV2BatchUpdateReversalsRequest $request,
-    ): CommerceorchestratorV2BatchUpdateReversalsResponse {
+        BatchUpdateReversalsRequest $request,
+    ): BatchUpdateReversalsResponse {
         $response = $this->dispatch('PATCH', '/v2/orders:batchUpdateReversals', body: $request);
 
-        return $this->deserialize($response, CommerceorchestratorV2BatchUpdateReversalsResponse::class);
+        return $this->deserialize($response, BatchUpdateReversalsResponse::class);
     }
 
     /**
@@ -218,7 +218,7 @@ class Orders
         $rpcStatus = null;
         if (str_contains(strtolower($contentType), 'application/json')) {
             try {
-                $errorDetails = SerializerFactory::create()->deserialize($body, K360commonV1ErrorResponse::class, 'json');
+                $errorDetails = SerializerFactory::create()->deserialize($body, ErrorResponse::class, 'json');
             } catch (\Throwable) {
                 // Fall back to rpc.Status / the raw body.
             }

@@ -25,16 +25,16 @@ Any other PSR-18/PSR-17 implementation (Guzzle 7, httplug adapters, ...) works e
 ```php
 use Kount\KountCommerceApi;
 use Kount\Models\Components\OrderPostBody;
+use Kount\Models\Components\Item;
 
 $kount = KountCommerceApi::builder()
     ->setOAuth('your-client-id', 'your-client-secret')
     ->build();
 
 $result = $kount->orders->evaluate(
-    new OrderPostBody(
-        merchantOrderId: 'ORDER-4711',
-        deviceSessionId: $deviceSessionId, // unique for >= 30 days
-    ),
+    OrderPostBody::for('ORDER-4711')
+        ->withDeviceSession($deviceSessionId) // unique for >= 30 days
+        ->addItem(new Item(name: 'Widget', quantity: 2)),
     riskInquiry: true,
 );
 
@@ -49,7 +49,7 @@ Available operations on `$kount->orders`:
 | `evaluate(OrderPostBody $body, ?bool $riskInquiry, ?bool $excludeDevice, ?bool $excludeFromPaymentsModel)` | `POST /v2/orders` |
 | `get(string $orderId)` | `GET /v2/orders/{orderId}` |
 | `update(string $orderId, OrderPatchBody $body)` | `PATCH /v2/orders/{orderId}` |
-| `batchUpdateReversals(CommerceorchestratorV2BatchUpdateReversalsRequest $request)` | `PATCH /v2/orders:batchUpdateReversals` |
+| `batchUpdateReversals(BatchUpdateReversalsRequest $request)` | `PATCH /v2/orders:batchUpdateReversals` |
 
 ## Token caching (PSR-6)
 
@@ -132,6 +132,8 @@ Kount's cross-system trace id arrives as the `X-Correlation-Id` response header 
 ## Migrating from the legacy RIS SDK
 
 `Kount\Legacy\RisClient` offers familiar `Inquiry` / `Response` semantics on top of the 2.0 pipeline — see [docs/MIGRATION.md](docs/MIGRATION.md) for the full field mapping.
+
+> Upgrading between versions of this SDK? See [docs/UPGRADING.md](docs/UPGRADING.md) — 0.2.0 renamed the model classes (e.g. `V1Item` → `Item`).
 
 ```php
 use Kount\Legacy\Inquiry;

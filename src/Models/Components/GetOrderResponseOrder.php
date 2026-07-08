@@ -9,9 +9,9 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 class GetOrderResponseOrder
 {
     /**
-     * @param ?array<V1Item> $items
+     * @param ?array<Item> $items
      * @param ?array<Fulfillment> $fulfillment
-     * @param ?array<K360commonV1Transaction> $transactions
+     * @param ?array<Transaction> $transactions
      * @param ?array<Promotion> $promotions
      * @param  ?array<string, bool|int|float|string>  $customFields
      * @param ?array<Note> $notes

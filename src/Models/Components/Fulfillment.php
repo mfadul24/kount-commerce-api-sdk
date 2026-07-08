@@ -22,7 +22,7 @@ class Fulfillment
         #[SerializedName('type')]
         public ?string $type = null,
         #[SerializedName('shipping')]
-        public ?K360commonV1Shipping $shipping = null,
+        public ?Shipping $shipping = null,
         #[SerializedName('recipientPerson')]
         public ?Person $recipientPerson = null,
         /**

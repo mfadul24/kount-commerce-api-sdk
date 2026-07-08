@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class K360commonV1Payment
+class Payment
 {
     /**
      * @phpstan-pure

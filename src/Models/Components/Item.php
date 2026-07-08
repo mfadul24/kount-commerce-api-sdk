@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class V1Item
+class Item
 {
     /**
      * @param  ?array<string>  $descriptors

@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class CommerceorchestratorV2PolicyExecuted
+class PolicyExecuted
 {
     /**
      * @phpstan-pure
@@ -23,7 +23,7 @@ class CommerceorchestratorV2PolicyExecuted
         #[SerializedName('name')]
         public ?string $name = null,
         #[SerializedName('outcome')]
-        public ?CommerceorchestratorV2Outcome $outcome = null
+        public ?Outcome $outcome = null
     ) {
     }
 }

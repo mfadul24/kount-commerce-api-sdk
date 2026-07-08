@@ -6,16 +6,16 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class V2SegmentExecuted
+class SegmentExecuted
 {
     /**
-     * @param ?array<CommerceorchestratorV2PolicyExecuted> $policiesExecuted
+     * @param ?array<PolicyExecuted> $policiesExecuted
      * @param  ?array<string>  $tags
      * @phpstan-pure
      */
     public function __construct(
         #[SerializedName('segment')]
-        public ?V2Segment $segment = null,
+        public ?Segment $segment = null,
         /**
          * $policiesExecuted
          */

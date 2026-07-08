@@ -9,9 +9,9 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 class OrderPostBody
 {
     /**
-     * @param ?array<V1Item> $items
+     * @param ?array<Item> $items
      * @param ?array<Fulfillment> $fulfillment
-     * @param ?array<K360commonV1Transaction> $transactions
+     * @param ?array<Transaction> $transactions
      * @param ?array<Promotion> $promotions
      * @param  ?array<string, bool|int|float|string>  $customFields
      * @phpstan-pure
@@ -85,5 +85,140 @@ class OrderPostBody
         #[SerializedName('riskInquiry')]
         public ?OrderPostBodyRiskInquiry $riskInquiry = null
     ) {
+    }
+
+    /**
+     * Start an order body from its only required field, then chain the
+     * optional `with*`/`add*` helpers below to fill in the rest.
+     */
+    public static function for(string $merchantOrderId): self
+    {
+        return new self($merchantOrderId);
+    }
+
+    public function withChannel(string $channel): self
+    {
+        $this->channel = $channel;
+
+        return $this;
+    }
+
+    public function withDeviceSession(string $deviceSessionId): self
+    {
+        $this->deviceSessionId = $deviceSessionId;
+
+        return $this;
+    }
+
+    public function withCreationDateTime(\DateTime $creationDateTime): self
+    {
+        $this->creationDateTime = $creationDateTime;
+
+        return $this;
+    }
+
+    public function withUserIp(string $userIp): self
+    {
+        $this->userIp = $userIp;
+
+        return $this;
+    }
+
+    public function withAccount(Account $account): self
+    {
+        $this->account = $account;
+
+        return $this;
+    }
+
+    public function addItem(Item $item): self
+    {
+        $items = $this->items ?? [];
+        $items[] = $item;
+        $this->items = $items;
+
+        return $this;
+    }
+
+    public function addFulfillment(Fulfillment $fulfillment): self
+    {
+        $entries = $this->fulfillment ?? [];
+        $entries[] = $fulfillment;
+        $this->fulfillment = $entries;
+
+        return $this;
+    }
+
+    public function addTransaction(Transaction $transaction): self
+    {
+        $transactions = $this->transactions ?? [];
+        $transactions[] = $transaction;
+        $this->transactions = $transactions;
+
+        return $this;
+    }
+
+    public function addPromotion(Promotion $promotion): self
+    {
+        $promotions = $this->promotions ?? [];
+        $promotions[] = $promotion;
+        $this->promotions = $promotions;
+
+        return $this;
+    }
+
+    public function withLoyalty(Loyalty $loyalty): self
+    {
+        $this->loyalty = $loyalty;
+
+        return $this;
+    }
+
+    /**
+     * Add a single merchant-defined custom field. Repeatable; keys collide
+     * last-write-wins. See the `$customFields` property for value constraints.
+     */
+    public function withCustomField(string $name, bool|int|float|string $value): self
+    {
+        $fields = $this->customFields ?? [];
+        $fields[$name] = $value;
+        $this->customFields = $fields;
+
+        return $this;
+    }
+
+    public function withMerchantCategoryCode(int $merchantCategoryCode): self
+    {
+        $this->merchantCategoryCode = $merchantCategoryCode;
+
+        return $this;
+    }
+
+    public function withMerchant(Merchant $merchant): self
+    {
+        $this->merchant = $merchant;
+
+        return $this;
+    }
+
+    public function withAdvertising(Advertising $advertising): self
+    {
+        $this->advertising = $advertising;
+
+        return $this;
+    }
+
+    public function withLinks(Links $links): self
+    {
+        $this->links = $links;
+
+        return $this;
+    }
+
+    public function withRiskInquiry(OrderPostBodyRiskInquiry $riskInquiry): self
+    {
+        $this->riskInquiry = $riskInquiry;
+
+        return $this;
     }
 }

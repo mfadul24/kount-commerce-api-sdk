@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class CommerceorchestratorV2Device
+class Device
 {
     /**
      * @phpstan-pure
@@ -28,9 +28,9 @@ class CommerceorchestratorV2Device
         #[SerializedName('browser')]
         public ?string $browser = null,
         #[SerializedName('deviceAttributes')]
-        public ?CommerceorchestratorV2DeviceAttributes $deviceAttributes = null,
+        public ?DeviceAttributes $deviceAttributes = null,
         #[SerializedName('location')]
-        public ?CommerceorchestratorV2Location $location = null,
+        public ?Location $location = null,
         /**
          * A boolean indicating whether the IP address is listed as a Tor node.
          */

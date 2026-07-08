@@ -16,7 +16,7 @@ class OrderPatchBodyTransaction
         #[SerializedName('transactionId')]
         public ?string $transactionId = null,
         #[SerializedName('payment')]
-        public ?K360commonV1Payment $payment = null,
+        public ?Payment $payment = null,
         #[SerializedName('authorizationStatus')]
         public ?OrderPatchBodyAuthorizationStatus $authorizationStatus = null,
         #[SerializedName('processorMerchantId')]

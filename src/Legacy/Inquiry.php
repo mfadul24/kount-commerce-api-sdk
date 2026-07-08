@@ -6,9 +6,9 @@ namespace Kount\Legacy;
 
 use Kount\Exception\InvalidArgumentException;
 use Kount\Exception\UnsupportedFeatureException;
-use Kount\Models\Components\K360commonV1Transaction;
 use Kount\Models\Components\OrderPostBody;
 use Kount\Models\Components\Person;
+use Kount\Models\Components\Transaction;
 
 /**
  * Legacy-RIS style request for consumers migrating from
@@ -123,7 +123,7 @@ final class Inquiry
         $transactions = null;
         if ($this->totalInCents !== null || $this->currency !== null || $this->email !== null) {
             $transactions = [
-                new K360commonV1Transaction(
+                new Transaction(
                     orderTotal: $this->totalInCents !== null ? (string) $this->totalInCents : null,
                     currency: $this->currency,
                     billedPerson: $this->email !== null ? new Person(emailAddress: $this->email) : null,

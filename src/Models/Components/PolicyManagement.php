@@ -9,7 +9,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 class PolicyManagement
 {
     /**
-     * @param ?array<CommerceorchestratorV2PolicyExecuted> $policiesExecuted
+     * @param ?array<PolicyExecuted> $policiesExecuted
      * @param  ?array<string>  $tags
      * @param ?array<PolicyManagementTagWeight> $tagWeights
      * @param ?array<EvaluateEventAction> $actions
@@ -38,9 +38,9 @@ class PolicyManagement
         #[SerializedName('tagWeights')]
         public ?array $tagWeights = null,
         #[SerializedName('set')]
-        public ?V2Set $set = null,
+        public ?Set $set = null,
         #[SerializedName('segment')]
-        public ?V2Segment $segment = null,
+        public ?Segment $segment = null,
         /**
          * $actions
          */
