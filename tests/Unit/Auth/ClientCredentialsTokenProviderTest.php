@@ -32,7 +32,7 @@ final class ClientCredentialsTokenProviderTest extends TestCase
 
     private function provider(?SpyCachePool $cache = null): ClientCredentialsTokenProvider
     {
-        return new ClientCredentialsTokenProvider(
+        return ClientCredentialsTokenProvider::fromClientCredentials(
             clientId: 'client-id',
             clientSecret: 'client-secret',
             tokenUrl: self::TOKEN_URL,
@@ -53,6 +53,31 @@ final class ClientCredentialsTokenProviderTest extends TestCase
         self::assertSame('Basic ' . base64_encode('client-id:client-secret'), $request->getHeaderLine('Authorization'));
         self::assertSame('application/x-www-form-urlencoded', $request->getHeaderLine('Content-Type'));
         self::assertSame('grant_type=client_credentials&scope=k1_integration_api', (string) $request->getBody());
+    }
+
+    public function testSendsPreEncodedApiKeyVerbatimAsBasicCredential(): void
+    {
+        $this->http->queue($this->tokenResponse('bearer-abc'));
+
+        $apiKey = base64_encode('client-id:client-secret');
+        $provider = ClientCredentialsTokenProvider::fromApiKey(
+            apiKey: $apiKey,
+            tokenUrl: self::TOKEN_URL,
+            transport: new Transport(client: $this->http),
+        );
+
+        self::assertSame('bearer-abc', $provider->getToken());
+        self::assertSame('Basic ' . $apiKey, $this->http->requests[0]->getHeaderLine('Authorization'));
+    }
+
+    public function testEmptyApiKeyIsRejectedUpFront(): void
+    {
+        try {
+            ClientCredentialsTokenProvider::fromApiKey(apiKey: ' ', tokenUrl: self::TOKEN_URL);
+            self::fail('expected InvalidArgumentException');
+        } catch (\InvalidArgumentException $e) {
+            self::assertInstanceOf(KountException::class, $e);
+        }
     }
 
     public function testMemoizesTokenWithoutCachePool(): void
@@ -173,7 +198,7 @@ final class ClientCredentialsTokenProviderTest extends TestCase
     public function testEmptyCredentialsAreRejectedUpFront(): void
     {
         try {
-            new ClientCredentialsTokenProvider(clientId: ' ', clientSecret: 'x', tokenUrl: self::TOKEN_URL);
+            ClientCredentialsTokenProvider::fromClientCredentials(clientId: ' ', clientSecret: 'x', tokenUrl: self::TOKEN_URL);
             self::fail('expected InvalidArgumentException');
         } catch (\InvalidArgumentException $e) {
             self::assertInstanceOf(KountException::class, $e);

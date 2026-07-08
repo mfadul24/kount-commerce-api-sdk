@@ -40,6 +40,8 @@ class KountCommerceApiBuilder
 
     private ?string $clientSecret = null;
 
+    private ?string $apiKey = null;
+
     private ?string $tokenUrl = null;
 
     private string $serverUrl = KountCommerceApi::SERVER_PRODUCTION;
@@ -90,6 +92,28 @@ class KountCommerceApiBuilder
     ): self {
         $this->clientId = $clientId;
         $this->clientSecret = $clientSecret;
+        $this->tokenCache = $tokenCache;
+        if ($tokenUrl !== null) {
+            $this->tokenUrl = $tokenUrl;
+        }
+
+        return $this;
+    }
+
+    /**
+     * OAuth2 client-credentials via Kount's pre-encoded Basic API key — the
+     * single ready-made base64 of "clientId:clientSecret" that tenants such as
+     * DS24 are issued instead of a discrete id/secret pair. Otherwise behaves
+     * exactly like setOAuth(): pass a PSR-6 pool to reuse the bearer token, and
+     * a null $tokenUrl keeps any token URL set earlier (e.g. by useSandbox()).
+     */
+    public function setApiKey(
+        #[\SensitiveParameter]
+        string $apiKey,
+        ?CacheItemPoolInterface $tokenCache = null,
+        ?string $tokenUrl = null,
+    ): self {
+        $this->apiKey = $apiKey;
         $this->tokenCache = $tokenCache;
         if ($tokenUrl !== null) {
             $this->tokenUrl = $tokenUrl;
@@ -149,8 +173,16 @@ class KountCommerceApiBuilder
         $transport = new Transport($this->client, $this->requestFactory, $this->streamFactory);
 
         $tokenProvider = $this->tokenProvider;
+        if (!$tokenProvider instanceof TokenProvider && $this->apiKey !== null) {
+            $tokenProvider = ClientCredentialsTokenProvider::fromApiKey(
+                apiKey: $this->apiKey,
+                tokenUrl: $this->tokenUrl ?? KountCommerceApi::TOKEN_URL_PRODUCTION,
+                cache: $this->tokenCache,
+                transport: $transport,
+            );
+        }
         if (!$tokenProvider instanceof TokenProvider && $this->clientId !== null && $this->clientSecret !== null) {
-            $tokenProvider = new ClientCredentialsTokenProvider(
+            $tokenProvider = ClientCredentialsTokenProvider::fromClientCredentials(
                 clientId: $this->clientId,
                 clientSecret: $this->clientSecret,
                 tokenUrl: $this->tokenUrl ?? KountCommerceApi::TOKEN_URL_PRODUCTION,
@@ -161,7 +193,7 @@ class KountCommerceApiBuilder
 
         if (!$tokenProvider instanceof TokenProvider) {
             throw new InvalidArgumentException(
-                'No credentials configured: call setOAuth(), setTokenProvider() or setSecurity() before build().',
+                'No credentials configured: call setOAuth(), setApiKey(), setTokenProvider() or setSecurity() before build().',
             );
         }
 

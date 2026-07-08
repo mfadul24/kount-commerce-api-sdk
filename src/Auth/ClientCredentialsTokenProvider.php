@@ -14,6 +14,13 @@ use Psr\Cache\CacheItemPoolInterface;
  * endpoint. An optional PSR-6 pool lets the ~20-minute bearer token be
  * reused across processes; without one the token is memoized for the
  * lifetime of this instance only.
+ *
+ * Kount issues the client-credentials secret in two shapes. Some tenants
+ * receive a clientId/clientSecret pair (use {@see fromClientCredentials()});
+ * others — including DS24 — receive a single pre-encoded Basic API key, the
+ * ready-made base64 of "clientId:clientSecret" (use {@see fromApiKey()}).
+ * Both funnel into the same Basic authorization header, so the class stores
+ * only that encoded credential and never needs to split it apart.
  */
 final class ClientCredentialsTokenProvider implements TokenProvider
 {
@@ -29,18 +36,58 @@ final class ClientCredentialsTokenProvider implements TokenProvider
 
     private int $memoizedTokenExpiresAt = 0;
 
-    public function __construct(
-        private readonly string $clientId,
+    /**
+     * @param string $basicCredential the base64 payload of the Basic header,
+     *                                 i.e. base64_encode("clientId:clientSecret")
+     */
+    private function __construct(
         #[\SensitiveParameter]
-        private readonly string $clientSecret,
+        private readonly string $basicCredential,
         private readonly string $tokenUrl,
-        private readonly string $scope = self::DEFAULT_SCOPE,
-        private readonly ?CacheItemPoolInterface $cache = null,
-        private ?Transport $transport = null,
+        private readonly string $scope,
+        private readonly ?CacheItemPoolInterface $cache,
+        private ?Transport $transport,
     ) {
+    }
+
+    /**
+     * Build from Kount's pre-encoded Basic API key: the ready-made base64 of
+     * "clientId:clientSecret" that tenants such as DS24 are handed as a single
+     * value. It is used verbatim as the Basic header payload — no decoding.
+     */
+    public static function fromApiKey(
+        #[\SensitiveParameter]
+        string $apiKey,
+        string $tokenUrl,
+        string $scope = self::DEFAULT_SCOPE,
+        ?CacheItemPoolInterface $cache = null,
+        ?Transport $transport = null,
+    ): self {
+        if (trim($apiKey) === '') {
+            throw new InvalidArgumentException('OAuth2 API key must not be empty.');
+        }
+
+        return new self(trim($apiKey), $tokenUrl, $scope, $cache, $transport);
+    }
+
+    /**
+     * Build from a discrete clientId/clientSecret pair; they are base64-encoded
+     * into the Basic header for you.
+     */
+    public static function fromClientCredentials(
+        string $clientId,
+        #[\SensitiveParameter]
+        string $clientSecret,
+        string $tokenUrl,
+        string $scope = self::DEFAULT_SCOPE,
+        ?CacheItemPoolInterface $cache = null,
+        ?Transport $transport = null,
+    ): self {
         if (trim($clientId) === '' || trim($clientSecret) === '') {
             throw new InvalidArgumentException('OAuth2 clientId and clientSecret must not be empty.');
         }
+
+        return new self(base64_encode($clientId . ':' . $clientSecret), $tokenUrl, $scope, $cache, $transport);
     }
 
     public function getToken(): string
@@ -83,7 +130,7 @@ final class ClientCredentialsTokenProvider implements TokenProvider
             $this->tokenUrl,
             headers: [
                 'Accept' => 'application/json',
-                'Authorization' => 'Basic ' . base64_encode($this->clientId . ':' . $this->clientSecret),
+                'Authorization' => 'Basic ' . $this->basicCredential,
             ],
             formBody: http_build_query([
                 'grant_type' => 'client_credentials',
@@ -141,7 +188,8 @@ final class ClientCredentialsTokenProvider implements TokenProvider
 
     private function cacheKey(): string
     {
-        // Only PSR-6-safe characters; raw client ids may contain reserved ones.
-        return 'kount_token_' . hash('sha256', $this->clientId . '|' . $this->scope . '|' . $this->tokenUrl);
+        // Keyed by the encoded credential so distinct tenants never share a
+        // cached token; hashed to keep the key PSR-6-safe.
+        return 'kount_token_' . hash('sha256', $this->basicCredential . '|' . $this->scope . '|' . $this->tokenUrl);
     }
 }

@@ -51,6 +51,41 @@ Available operations on `$kount->orders`:
 | `update(string $orderId, OrderPatchBody $body)` | `PATCH /v2/orders/{orderId}` |
 | `batchUpdateReversals(BatchUpdateReversalsRequest $request)` | `PATCH /v2/orders:batchUpdateReversals` |
 
+## Credentials
+
+Kount issues the OAuth2 client-credentials secret in one of two shapes, and the builder has a method for each:
+
+| You were given | Use | Header the SDK sends |
+| --- | --- | --- |
+| a discrete **client id + client secret** | `setOAuth($clientId, $clientSecret)` | `Basic base64("$clientId:$clientSecret")` |
+| a single pre-encoded **API key** (the ready-made base64 of `clientId:clientSecret`) | `setApiKey($apiKey)` | `Basic $apiKey` — used verbatim |
+
+Some tenants — for example those onboarded via Digistore24 — never receive a separate id/secret pair, only the encoded API key. Pass it straight through; the SDK does **not** decode or split it:
+
+```php
+$kount = KountCommerceApi::builder()
+    ->setApiKey('bXktY2xpZW50LWlkOm15LWNsaWVudC1zZWNyZXQ=')
+    ->build();
+```
+
+`setApiKey()` behaves exactly like `setOAuth()` otherwise — same token endpoint, the same `401 → refresh → retry`, and the same optional PSR-6 cache and `tokenUrl:` override:
+
+```php
+$kount = KountCommerceApi::builder()
+    ->setApiKey($apiKey, tokenCache: new FilesystemAdapter())
+    ->useSandbox()
+    ->build();
+```
+
+Under the hood both route to `Kount\Auth\ClientCredentialsTokenProvider`, which stores only the encoded Basic credential:
+
+```php
+use Kount\Auth\ClientCredentialsTokenProvider;
+
+ClientCredentialsTokenProvider::fromApiKey($apiKey, $tokenUrl);                    // pre-encoded key
+ClientCredentialsTokenProvider::fromClientCredentials($id, $secret, $tokenUrl);   // id + secret pair
+```
+
 ## Token caching (PSR-6)
 
 Without a cache the bearer token is memoized per process only — under PHP-FPM that means one token exchange per worker. Inject any PSR-6 pool to share the token (TTL is `expires_in − 60s` safety skew). The example uses `FilesystemAdapter`, which requires `composer require symfony/cache`:

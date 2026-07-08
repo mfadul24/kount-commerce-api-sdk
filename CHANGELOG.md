@@ -8,6 +8,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Support for Kount's pre-encoded Basic **API key** credential shape (a single
+  ready-made base64 of `clientId:clientSecret`, as issued to Digistore24 and
+  other tenants that never receive a discrete id/secret pair):
+  `KountCommerceApiBuilder::setApiKey()` and
+  `ClientCredentialsTokenProvider::fromApiKey()`. The key is used verbatim as
+  the `Basic` header — no decoding or splitting — and otherwise behaves exactly
+  like `setOAuth()` (same token endpoint, `401 → refresh → retry`, PSR-6 cache).
 - Fluent request builders on `OrderPostBody`, `OrderPatchBody` and
   `BatchUpdateReversalsRequest`: static `for()`/`create()` entry points,
   `with*()` setters, `add*()` collection appenders, and
@@ -16,6 +23,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **BREAKING:** `ClientCredentialsTokenProvider`'s public constructor was
+  replaced by the named constructors `fromClientCredentials()` and
+  `fromApiKey()`; direct `new ClientCredentialsTokenProvider(...)` calls must
+  migrate. The `KountCommerceApiBuilder` API (`setOAuth()`, `setApiKey()`) is
+  unchanged.
 - **BREAKING:** Model classes lost their `V1`/`V2`/`K360common`/
   `Commerceorchestrator` prefixes (e.g. `V1Item` → `Item`,
   `CommerceorchestratorV2Order` → `Order`,
