@@ -38,7 +38,7 @@ class OrderPatchBodyFulfillment
         #[SerializedName('accessUrl')]
         public ?string $accessUrl = null,
         #[SerializedName('shipping')]
-        public ?K360commonV1Shipping $shipping = null,
+        public ?Shipping $shipping = null,
         /**
          * Indicates whether a digital purchase has been fulfilled (i.e.: downloaded (true) or not (false)).
          */

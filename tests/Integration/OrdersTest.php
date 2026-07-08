@@ -9,7 +9,7 @@ use Kount\Exception\KountException;
 use Kount\Exception\MalformedResponseException;
 use Kount\Exception\TransportException;
 use Kount\KountCommerceApi;
-use Kount\Models\Components\CommerceorchestratorV2BatchUpdateReversalsRequest;
+use Kount\Models\Components\BatchUpdateReversalsRequest;
 use Kount\Models\Components\OrderPatchBody;
 use Kount\Models\Components\OrderPostBody;
 use Kount\Models\Components\PaymentsDecisionPaymentsDecision;
@@ -102,7 +102,7 @@ final class OrdersTest extends TestCase
             $this->jsonResponse(200, $this->fixture('batch-success.json')),
         );
 
-        $result = $this->sdk->orders->batchUpdateReversals(new CommerceorchestratorV2BatchUpdateReversalsRequest());
+        $result = $this->sdk->orders->batchUpdateReversals(new BatchUpdateReversalsRequest());
 
         $apiRequest = $this->http->requests[1];
         self::assertSame('PATCH', $apiRequest->getMethod());

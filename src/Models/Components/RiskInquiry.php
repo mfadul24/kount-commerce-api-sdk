@@ -20,13 +20,13 @@ class RiskInquiry
         #[SerializedName('omniscore')]
         public ?float $omniscore = null,
         #[SerializedName('persona')]
-        public ?V2Persona $persona = null,
+        public ?Persona $persona = null,
         #[SerializedName('device')]
-        public ?CommerceorchestratorV2Device $device = null,
+        public ?Device $device = null,
         #[SerializedName('segmentExecuted')]
-        public ?V2SegmentExecuted $segmentExecuted = null,
+        public ?SegmentExecuted $segmentExecuted = null,
         #[SerializedName('email')]
-        public ?V2InsightsResponse $email = null,
+        public ?InsightsResponse $email = null,
         #[SerializedName('policyManagement')]
         public ?PolicyManagement $policyManagement = null,
         /**

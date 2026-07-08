@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class CommerceorchestratorV2Order
+class Order
 {
     /**
      * @param ?array<OrderTransaction> $transactions

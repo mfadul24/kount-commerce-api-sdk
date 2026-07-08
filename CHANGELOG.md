@@ -6,6 +6,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Fluent request builders on `OrderPostBody`, `OrderPatchBody` and
+  `BatchUpdateReversalsRequest`: static `for()`/`create()` entry points,
+  `with*()` setters, `add*()` collection appenders, and
+  `OrderPostBody::withCustomField()`. The named-argument constructors are
+  unchanged; the builders are additive sugar over the same objects.
+
+### Changed
+
+- **BREAKING:** Model classes lost their `V1`/`V2`/`K360common`/
+  `Commerceorchestrator` prefixes (e.g. `V1Item` → `Item`,
+  `CommerceorchestratorV2Order` → `Order`,
+  `K360commonV1ErrorResponse` → `ErrorResponse`). Rename only — properties,
+  constructor signatures and the JSON wire format are unchanged. See
+  [docs/UPGRADING.md](docs/UPGRADING.md) for the full table and steps.
+
 ## [0.1.0] - 2026-07-02
 
 Initial release.

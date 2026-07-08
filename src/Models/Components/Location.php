@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class CommerceorchestratorV2Location
+class Location
 {
     /**
      * @phpstan-pure

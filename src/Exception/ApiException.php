@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Kount\Exception;
 
 use Kount\Models\Components\RpcStatus;
-use Kount\Models\Errors\K360commonV1ErrorResponse;
+use Kount\Models\Errors\ErrorResponse;
 use Psr\Http\Message\ResponseInterface;
 
 /**
@@ -21,7 +21,7 @@ class ApiException extends \RuntimeException implements KountException
         public readonly int $statusCode,
         public readonly string $body,
         public readonly ?ResponseInterface $response = null,
-        public readonly ?K360commonV1ErrorResponse $errorDetails = null,
+        public readonly ?ErrorResponse $errorDetails = null,
         public readonly ?RpcStatus $rpcStatus = null,
     ) {
         parent::__construct($message);

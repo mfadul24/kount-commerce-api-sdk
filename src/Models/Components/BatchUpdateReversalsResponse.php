@@ -6,18 +6,18 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class CommerceorchestratorV2BatchUpdateReversalsRequest
+class BatchUpdateReversalsResponse
 {
     /**
-     * @param ?array<ReversalsUpdate> $reversalsUpdates
+     * @param ?array<ReversalsUpdateError> $errors
      * @phpstan-pure
      */
     public function __construct(
         /**
-         * $reversalsUpdates
+         * $errors
          */
-        #[SerializedName('reversalsUpdates')]
-        public ?array $reversalsUpdates = null
+        #[SerializedName('errors')]
+        public ?array $errors = null
     ) {
     }
 }

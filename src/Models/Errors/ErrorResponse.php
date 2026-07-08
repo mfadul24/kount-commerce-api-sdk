@@ -11,7 +11,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
  * Error document returned by the Kount API on 4xx/5xx responses. Exposed on
  * Kount\Exception\ApiException::$errorDetails when the body was parseable.
  */
-class K360commonV1ErrorResponse
+class ErrorResponse
 {
     public function __construct(
         /**

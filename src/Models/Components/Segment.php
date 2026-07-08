@@ -6,7 +6,7 @@ namespace Kount\Models\Components;
 
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
-class V2Segment
+class Segment
 {
     /**
      * @phpstan-pure

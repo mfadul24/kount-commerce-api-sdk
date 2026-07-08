@@ -23,7 +23,7 @@ class Store
         #[SerializedName('name')]
         public ?string $name = null,
         #[SerializedName('address')]
-        public ?K360commonV1Address $address = null
+        public ?Address $address = null
     ) {
     }
 }

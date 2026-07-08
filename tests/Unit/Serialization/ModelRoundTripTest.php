@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Kount\Tests\Unit\Serialization;
 
-use Kount\Models\Components\CommerceorchestratorV2Order;
 use Kount\Models\Components\EvaluateOrderRiskResponse;
+use Kount\Models\Components\Item;
+use Kount\Models\Components\Order;
 use Kount\Models\Components\OrderPostBody;
 use Kount\Models\Components\PaymentsDecisionPaymentsDecision;
-use Kount\Models\Components\V1Item;
 use Kount\Serialization\SerializerFactory;
 use Kount\Tests\Support\BuildsResponses;
 use PHPUnit\Framework\TestCase;
@@ -54,7 +54,7 @@ final class ModelRoundTripTest extends TestCase
 
         $order = SerializerFactory::create()->deserialize(
             $json,
-            CommerceorchestratorV2Order::class,
+            Order::class,
             'json',
         );
 
@@ -101,7 +101,7 @@ final class ModelRoundTripTest extends TestCase
 
         $order = SerializerFactory::create()->deserialize(
             $json,
-            CommerceorchestratorV2Order::class,
+            Order::class,
             'json',
         );
 
@@ -115,7 +115,7 @@ final class ModelRoundTripTest extends TestCase
             merchantOrderId: 'M-1001',
             deviceSessionId: 'd121cd7a6ab34a6f9fe2c85026a70bb0',
             creationDateTime: new \DateTime('2026-07-02T09:30:00+00:00'),
-            items: [new V1Item(name: 'Widget', quantity: 2)],
+            items: [new Item(name: 'Widget', quantity: 2)],
         );
 
         $json = SerializerFactory::create()->serialize($body, 'json');
@@ -179,7 +179,7 @@ final class ModelRoundTripTest extends TestCase
 
         self::assertIsArray($body->items);
         self::assertCount(2, $body->items);
-        self::assertContainsOnlyInstancesOf(V1Item::class, $body->items);
+        self::assertContainsOnlyInstancesOf(Item::class, $body->items);
         self::assertSame(3, $body->items[1]->quantity);
     }
 }
