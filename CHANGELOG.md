@@ -8,6 +8,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Request-tracing infrastructure. `Kount\Http\SensitiveDataRedactor` masks the
+  `Authorization` header (Basic and Bearer) and any JSON body key containing
+  `token`, so a PSR-18 tracing/logging decorator can capture duration, request
+  body and response body without recording a live credential. Every outbound
+  call — the OAuth token `POST` and the order calls — already flows through the
+  single injected client, so one decorator sees them all; the SDK's `(string)`
+  response reads leave a seekable stream intact for both the trace and the SDK.
+  The decorator itself stays consumer-owned; see the "Tracing outbound
+  requests" section of the README.
 - Support for Kount's pre-encoded Basic **API key** credential shape (a single
   ready-made base64 of `clientId:clientSecret`, as issued to Digistore24 and
   other tenants that never receive a discrete id/secret pair):

@@ -116,6 +116,59 @@ $kount = KountCommerceApi::builder()
 
 `setRequestFactory()` / `setStreamFactory()` accept custom PSR-17 factories; `setLogger()` accepts any PSR-3 logger.
 
+## Tracing outbound requests
+
+Need per-request traceability — duration, request body, response body — for every external call the SDK makes? Decorate your PSR-18 client. **Every outbound call flows through the one client you inject**, so a single decorator captures both the OAuth token `POST` and the `/v2/orders` calls (tell them apart by URL). Timing and traceability policy belong to the transport layer, exactly like retries.
+
+The SDK ships `Kount\Http\SensitiveDataRedactor` so your trace never records a live credential: it masks the whole `Authorization` header (`Basic` on the token call, `Bearer` on order calls) and any JSON body key whose name contains `token` (the token endpoint's `access_token`). Everything else — order payloads, error documents, the token request's `grant_type`/`scope` form body — is left verbatim.
+
+```php
+use Kount\Http\SensitiveDataRedactor;
+use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+
+final class TracingClient implements ClientInterface
+{
+    public function __construct(
+        private readonly ClientInterface $inner,
+        private readonly YourTraceRecorder $recorder,
+        private readonly SensitiveDataRedactor $redactor = new SensitiveDataRedactor(),
+    ) {}
+
+    public function sendRequest(RequestInterface $request): ResponseInterface
+    {
+        $requestBody = (string) $request->getBody(); // (string) rewinds a seekable stream
+
+        $start = microtime(true);
+        $response = $this->inner->sendRequest($request);
+        $durationSeconds = microtime(true) - $start;
+
+        $this->recorder->record(
+            method: $request->getMethod(),
+            uri: (string) $request->getUri(),
+            requestHeaders: $this->redactor->redactHeaders($request->getHeaders()),
+            requestBody: $this->redactor->redactBody($requestBody),
+            statusCode: $response->getStatusCode(),
+            responseBody: $this->redactor->redactBody((string) $response->getBody()),
+            durationSeconds: $durationSeconds,
+        );
+
+        return $response;
+    }
+}
+
+$kount = KountCommerceApi::builder()
+    ->setClient(new TracingClient($inner, $recorder))
+    ->setOAuth('your-client-id', 'your-client-secret')
+    ->build();
+```
+
+Two things to keep in mind:
+
+- **Seekable streams.** Reading a body consumes its stream. The `(string)` cast above seeks back to the start first (PSR-7 `__toString`), and the SDK re-reads the response the same way — so as long as your PSR-18 client returns *seekable* streams (guzzle and nyholm do), reading for the trace doesn't starve the SDK. With a non-seekable stream you must buffer the body yourself.
+- **Redaction is yours to keep.** Only the values above are masked. If you also want to keep order PII (email, payment fields) out of traces, extend the redactor: `new SensitiveDataRedactor(sensitiveKeySubstrings: ['token', 'email', 'pan'])`, or pass extra header names via the first argument.
+
 ## Sandbox
 
 ```php
