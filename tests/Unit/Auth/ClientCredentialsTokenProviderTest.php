@@ -14,13 +14,14 @@ use Kount\Tests\Support\MockHttpClient;
 use Kount\Tests\Support\MockNetworkException;
 use Kount\Tests\Support\SpyCachePool;
 use Nyholm\Psr7\Request;
+use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 
 final class ClientCredentialsTokenProviderTest extends TestCase
 {
     use BuildsResponses;
 
-    private const TOKEN_URL = 'https://login.example.test/oauth2/app/v1/token';
+    private const string TOKEN_URL = 'https://login.example.test/oauth2/app/v1/token';
 
     private MockHttpClient $http;
 
@@ -135,7 +136,7 @@ final class ClientCredentialsTokenProviderTest extends TestCase
 
     public function testHugeErrorBodyIsTruncatedInTheMessage(): void
     {
-        $this->http->queue(new \Nyholm\Psr7\Response(502, [], str_repeat('x', 3000)));
+        $this->http->queue(new Response(502, [], str_repeat('x', 3000)));
 
         try {
             $this->provider()->getToken();

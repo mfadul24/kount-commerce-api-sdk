@@ -48,6 +48,7 @@
     "phpstan/phpstan": "^2.1",
     "phpstan/phpstan-phpunit": "^2.0",
     "phpunit/phpunit": "^12.5",
+    "rector/rector": "^2.5",
     "roave/security-advisories": "dev-latest",
     "symfony/cache": "^6.4 || ^7.0",
     "symfony/http-client": "^6.4 || ^7.0",
@@ -75,6 +76,8 @@
   "scripts": {
     "lint": "./vendor/bin/ecs check",
     "lint:fix": "./vendor/bin/ecs check --fix",
+    "rector": "./vendor/bin/rector process --dry-run",
+    "rector:fix": "./vendor/bin/rector process",
     "stan": "./vendor/bin/phpstan analyse --memory-limit=2g",
     "test": "./vendor/bin/phpunit --exclude-group live --testdox --colors=always",
     "test:live": "./vendor/bin/phpunit --group live --testdox --colors=always"
@@ -82,6 +85,8 @@
   "scripts-descriptions": {
     "lint": "Check code style (ECS).",
     "lint:fix": "Fix code style (ECS).",
+    "rector": "Preview automated refactorings (Rector, dry-run).",
+    "rector:fix": "Apply automated refactorings (Rector).",
     "stan": "Run PHPStan static analysis.",
     "test": "Run unit + mocked integration tests.",
     "test:live": "Run the gated live sandbox smoke test (needs KOUNT_SANDBOX_* env vars)."

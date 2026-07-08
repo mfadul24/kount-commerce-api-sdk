@@ -17,13 +17,13 @@ use Psr\Cache\CacheItemPoolInterface;
  */
 final class ClientCredentialsTokenProvider implements TokenProvider
 {
-    public const DEFAULT_SCOPE = 'k1_integration_api';
+    public const string DEFAULT_SCOPE = 'k1_integration_api';
 
     /**
      * Seconds subtracted from expires_in so a token is never used right at
      * its expiry boundary (clock skew, in-flight time).
      */
-    private const EXPIRY_SKEW_SECONDS = 60;
+    private const int EXPIRY_SKEW_SECONDS = 60;
 
     private ?string $memoizedToken = null;
 
@@ -49,7 +49,7 @@ final class ClientCredentialsTokenProvider implements TokenProvider
             return $this->memoizedToken;
         }
 
-        if ($this->cache !== null) {
+        if ($this->cache instanceof CacheItemPoolInterface) {
             $item = $this->cache->getItem($this->cacheKey());
             if ($item->isHit()) {
                 $token = $item->get();
@@ -129,7 +129,7 @@ final class ClientCredentialsTokenProvider implements TokenProvider
         $this->memoizedToken = $token;
         $this->memoizedTokenExpiresAt = time() + $ttl;
 
-        if ($this->cache !== null && $ttl > 0) {
+        if ($this->cache instanceof CacheItemPoolInterface && $ttl > 0) {
             $item = $this->cache->getItem($this->cacheKey());
             $item->set($token);
             $item->expiresAfter($ttl);

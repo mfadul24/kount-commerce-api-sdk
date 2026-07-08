@@ -149,7 +149,7 @@ class KountCommerceApiBuilder
         $transport = new Transport($this->client, $this->requestFactory, $this->streamFactory);
 
         $tokenProvider = $this->tokenProvider;
-        if ($tokenProvider === null && $this->clientId !== null && $this->clientSecret !== null) {
+        if (!$tokenProvider instanceof TokenProvider && $this->clientId !== null && $this->clientSecret !== null) {
             $tokenProvider = new ClientCredentialsTokenProvider(
                 clientId: $this->clientId,
                 clientSecret: $this->clientSecret,
@@ -159,7 +159,7 @@ class KountCommerceApiBuilder
             );
         }
 
-        if ($tokenProvider === null) {
+        if (!$tokenProvider instanceof TokenProvider) {
             throw new InvalidArgumentException(
                 'No credentials configured: call setOAuth(), setTokenProvider() or setSecurity() before build().',
             );

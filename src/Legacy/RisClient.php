@@ -11,9 +11,9 @@ use Kount\KountCommerceApi;
  * into a Payments Fraud 2.0 order evaluation. All 2.0 exceptions
  * (Kount\Exception\KountException) pass through unchanged.
  */
-final class RisClient
+final readonly class RisClient
 {
-    public function __construct(private readonly KountCommerceApi $sdk)
+    public function __construct(private KountCommerceApi $sdk)
     {
     }
 

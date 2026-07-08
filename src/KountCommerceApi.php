@@ -16,7 +16,7 @@ namespace Kount;
  * $decision = $kount->orders->evaluate($orderPostBody);
  * ```
  */
-final class KountCommerceApi
+final readonly class KountCommerceApi
 {
     /**
      * NOTE: hosts below are the documented Kount 360 endpoints but have not
@@ -24,32 +24,32 @@ final class KountCommerceApi
      * only declares the relative path "/commerce"). Override via
      * builder()->setServerUrl() if your Kount onboarding material differs.
      */
-    public const SERVER_PRODUCTION = 'https://api.kount.com/commerce';
+    public const string SERVER_PRODUCTION = 'https://api.kount.com/commerce';
 
-    public const SERVER_SANDBOX = 'https://api-sandbox.kount.com/commerce';
+    public const string SERVER_SANDBOX = 'https://api-sandbox.kount.com/commerce';
 
     /**
      * OAuth2 token endpoint (Okta issuer from the OpenAPI spec + the
      * standard Okta /v1/token path). Unverified against live sandbox; the
      * builder lets you override it.
      */
-    public const TOKEN_URL_PRODUCTION = 'https://login.kount.com/oauth2/ausdppksgrbyM0abp357/v1/token';
+    public const string TOKEN_URL_PRODUCTION = 'https://login.kount.com/oauth2/ausdppksgrbyM0abp357/v1/token';
 
     /**
      * Sandbox OAuth2 token endpoint (sandbox Okta issuer per the Kount 360
      * docs). Unverified against live sandbox; the builder lets you
      * override it via useSandbox($tokenUrl).
      */
-    public const TOKEN_URL_SANDBOX = 'https://login.kount.com/oauth2/ausdppkujzCPQuIrY357/v1/token';
+    public const string TOKEN_URL_SANDBOX = 'https://login.kount.com/oauth2/ausdppkujzCPQuIrY357/v1/token';
 
-    public readonly Orders $orders;
+    public Orders $orders;
 
     public static function builder(): KountCommerceApiBuilder
     {
         return new KountCommerceApiBuilder();
     }
 
-    public function __construct(public readonly SDKConfiguration $sdkConfiguration)
+    public function __construct(public SDKConfiguration $sdkConfiguration)
     {
         $this->orders = new Orders($this->sdkConfiguration);
     }

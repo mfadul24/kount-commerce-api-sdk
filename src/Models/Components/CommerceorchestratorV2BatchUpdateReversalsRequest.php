@@ -4,22 +4,20 @@ declare(strict_types=1);
 
 namespace Kount\Models\Components;
 
+use Symfony\Component\Serializer\Attribute\SerializedName;
+
 class CommerceorchestratorV2BatchUpdateReversalsRequest
 {
     /**
-     * $reversalsUpdates
-     *
-     * @var ?array<\Kount\Models\Components\ReversalsUpdate> $reversalsUpdates
-     */
-    #[\Symfony\Component\Serializer\Attribute\SerializedName('reversalsUpdates')]
-    public ?array $reversalsUpdates = null;
-
-    /**
-     * @param  ?array<\Kount\Models\Components\ReversalsUpdate>  $reversalsUpdates
+     * @param ?array<ReversalsUpdate> $reversalsUpdates
      * @phpstan-pure
      */
-    public function __construct(?array $reversalsUpdates = null)
-    {
-        $this->reversalsUpdates = $reversalsUpdates;
+    public function __construct(
+        /**
+         * $reversalsUpdates
+         */
+        #[SerializedName('reversalsUpdates')]
+        public ?array $reversalsUpdates = null
+    ) {
     }
 }

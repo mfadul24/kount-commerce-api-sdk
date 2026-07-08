@@ -30,7 +30,7 @@ final class SerializerFactory
 
     public static function create(): SerializerInterface
     {
-        if (self::$serializer !== null) {
+        if (self::$serializer instanceof SerializerInterface) {
             return self::$serializer;
         }
 
@@ -48,12 +48,18 @@ final class SerializerFactory
             ],
         );
 
+        $dateTimeNormalizer = new DateTimeNormalizer([
+            DateTimeNormalizer::FORMAT_KEY => \DateTimeInterface::RFC3339,
+        ]);
+
         return self::$serializer = new Serializer(
             [
                 new BackedEnumNormalizer(),
-                new DateTimeNormalizer([
-                    DateTimeNormalizer::FORMAT_KEY => \DateTimeInterface::RFC3339,
-                ]),
+                // Ordered before DateTimeNormalizer so it intercepts denormalization
+                // of date targets and maps Kount's "" to null; serialization still
+                // falls through to $dateTimeNormalizer (which is a NormalizerInterface).
+                new EmptyStringToNullDateTimeNormalizer($dateTimeNormalizer),
+                $dateTimeNormalizer,
                 new ArrayDenormalizer(),
                 $objectNormalizer,
             ],

@@ -33,7 +33,7 @@ final class MockHttpClient implements ClientInterface
 
         $next = array_shift($this->queue);
         if ($next === null) {
-            throw new \LogicException('MockHttpClient queue is empty for ' . $request->getMethod() . ' ' . (string) $request->getUri());
+            throw new \LogicException('MockHttpClient queue is empty for ' . $request->getMethod() . ' ' . $request->getUri());
         }
 
         if ($next instanceof \Throwable) {

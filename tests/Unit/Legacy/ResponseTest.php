@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 
 final class ResponseTest extends TestCase
 {
-    private static function response(?RiskInquiry $riskInquiry): Response
+    private function response(?RiskInquiry $riskInquiry): Response
     {
         return new Response(new EvaluateOrderRiskResponse(
             version: '0.0.1',
@@ -35,12 +35,12 @@ final class ResponseTest extends TestCase
     #[DataProvider('decisions')]
     public function testMapsDecisionsToLegacySingleLetters(PaymentsDecisionPaymentsDecision $decision, string $expected): void
     {
-        self::assertSame($expected, self::response(new RiskInquiry(decision: $decision))->getDecision());
+        self::assertSame($expected, $this->response(new RiskInquiry(decision: $decision))->getDecision());
     }
 
     public function testMissingDecisionYieldsNull(): void
     {
-        $response = self::response(new RiskInquiry(omniscore: 12.3));
+        $response = $this->response(new RiskInquiry(omniscore: 12.3));
 
         self::assertNull($response->getDecision());
         self::assertNull($response->getDecisionRaw());
@@ -48,7 +48,7 @@ final class ResponseTest extends TestCase
 
     public function testExposesRawDecisionScoreAndReason(): void
     {
-        $response = self::response(new RiskInquiry(
+        $response = $this->response(new RiskInquiry(
             decision: PaymentsDecisionPaymentsDecision::Review,
             omniscore: 88.5,
             reasonCode: 'MERCHANT-RC-7',

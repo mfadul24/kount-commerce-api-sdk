@@ -19,13 +19,13 @@ use Psr\Http\Message\StreamFactoryInterface;
  * found via php-http/discovery when not injected explicitly. Retry and
  * timeout policy belong to the injected client, not to this SDK.
  */
-final class Transport
+final readonly class Transport
 {
-    private readonly ClientInterface $client;
+    private ClientInterface $client;
 
-    private readonly RequestFactoryInterface $requestFactory;
+    private RequestFactoryInterface $requestFactory;
 
-    private readonly StreamFactoryInterface $streamFactory;
+    private StreamFactoryInterface $streamFactory;
 
     public function __construct(
         ?ClientInterface $client = null,

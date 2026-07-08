@@ -11,11 +11,11 @@ use Kount\Exception\InvalidArgumentException;
  * Wraps a caller-supplied bearer token. A forced refresh cannot mint a new
  * token, so a 401 with a static token surfaces as AuthenticationException.
  */
-final class StaticTokenProvider implements TokenProvider
+final readonly class StaticTokenProvider implements TokenProvider
 {
     public function __construct(
         #[\SensitiveParameter]
-        private readonly string $token,
+        private string $token,
     ) {
         if (trim($token) === '') {
             throw new InvalidArgumentException('Bearer token must not be empty.');

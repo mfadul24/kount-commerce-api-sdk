@@ -8,7 +8,13 @@ use Kount\Exception\ApiException;
 use Kount\Exception\AuthenticationException;
 use Kount\Exception\InvalidArgumentException;
 use Kount\Exception\MalformedResponseException;
-use Kount\Models\Components;
+use Kount\Models\Components\CommerceorchestratorV2BatchUpdateReversalsRequest;
+use Kount\Models\Components\CommerceorchestratorV2BatchUpdateReversalsResponse;
+use Kount\Models\Components\CommerceorchestratorV2GetOrderResponse;
+use Kount\Models\Components\CommerceorchestratorV2UpdateOrderResponse;
+use Kount\Models\Components\EvaluateOrderRiskResponse;
+use Kount\Models\Components\OrderPatchBody;
+use Kount\Models\Components\OrderPostBody;
 use Kount\Models\Components\RpcStatus;
 use Kount\Models\Errors\K360commonV1ErrorResponse;
 use Kount\Serialization\SerializerFactory;
@@ -28,7 +34,7 @@ class Orders
      * when it is embedded in an exception message; the full body stays on
      * ApiException::$body.
      */
-    private const MESSAGE_BODY_LIMIT = 512;
+    private const int MESSAGE_BODY_LIMIT = 512;
 
     private ?string $lastCorrelationId = null;
 
@@ -42,18 +48,18 @@ class Orders
      * @throws Exception\KountException
      */
     public function evaluate(
-        Components\OrderPostBody $body,
+        OrderPostBody $body,
         ?bool $riskInquiry = null,
         ?bool $excludeDevice = null,
         ?bool $excludeFromPaymentsModel = null,
-    ): Components\EvaluateOrderRiskResponse {
+    ): EvaluateOrderRiskResponse {
         $response = $this->dispatch('POST', '/v2/orders', query: array_filter([
             'riskInquiry' => $riskInquiry,
             'excludeDevice' => $excludeDevice,
             'excludeFromPaymentsModel' => $excludeFromPaymentsModel,
         ], static fn (?bool $v): bool => $v !== null), body: $body);
 
-        return $this->deserialize($response, Components\EvaluateOrderRiskResponse::class);
+        return $this->deserialize($response, EvaluateOrderRiskResponse::class);
     }
 
     /**
@@ -61,11 +67,11 @@ class Orders
      *
      * @throws Exception\KountException
      */
-    public function get(string $orderId): Components\CommerceorchestratorV2GetOrderResponse
+    public function get(string $orderId): CommerceorchestratorV2GetOrderResponse
     {
         $response = $this->dispatch('GET', '/v2/orders/' . $this->encodePathSegment($orderId));
 
-        return $this->deserialize($response, Components\CommerceorchestratorV2GetOrderResponse::class);
+        return $this->deserialize($response, CommerceorchestratorV2GetOrderResponse::class);
     }
 
     /**
@@ -73,11 +79,11 @@ class Orders
      *
      * @throws Exception\KountException
      */
-    public function update(string $orderId, Components\OrderPatchBody $body): Components\CommerceorchestratorV2UpdateOrderResponse
+    public function update(string $orderId, OrderPatchBody $body): CommerceorchestratorV2UpdateOrderResponse
     {
         $response = $this->dispatch('PATCH', '/v2/orders/' . $this->encodePathSegment($orderId), body: $body);
 
-        return $this->deserialize($response, Components\CommerceorchestratorV2UpdateOrderResponse::class);
+        return $this->deserialize($response, CommerceorchestratorV2UpdateOrderResponse::class);
     }
 
     /**
@@ -86,11 +92,11 @@ class Orders
      * @throws Exception\KountException
      */
     public function batchUpdateReversals(
-        Components\CommerceorchestratorV2BatchUpdateReversalsRequest $request,
-    ): Components\CommerceorchestratorV2BatchUpdateReversalsResponse {
+        CommerceorchestratorV2BatchUpdateReversalsRequest $request,
+    ): CommerceorchestratorV2BatchUpdateReversalsResponse {
         $response = $this->dispatch('PATCH', '/v2/orders:batchUpdateReversals', body: $request);
 
-        return $this->deserialize($response, Components\CommerceorchestratorV2BatchUpdateReversalsResponse::class);
+        return $this->deserialize($response, CommerceorchestratorV2BatchUpdateReversalsResponse::class);
     }
 
     /**
@@ -249,7 +255,7 @@ class Orders
         $details = null;
         if (isset($decoded['details']) && is_array($decoded['details'])) {
             /** @var list<array<string, mixed>> $details decoded JSON objects always have string keys */
-            $details = array_values(array_filter($decoded['details'], 'is_array'));
+            $details = array_values(array_filter($decoded['details'], is_array(...)));
         }
 
         return new RpcStatus(

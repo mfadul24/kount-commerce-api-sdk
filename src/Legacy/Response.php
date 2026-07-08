@@ -10,9 +10,9 @@ use Kount\Models\Components\PaymentsDecisionPaymentsDecision;
 /**
  * Legacy-RIS style accessors over a Payments Fraud 2.0 evaluation response.
  */
-final class Response
+final readonly class Response
 {
-    public function __construct(private readonly EvaluateOrderRiskResponse $raw)
+    public function __construct(private EvaluateOrderRiskResponse $raw)
     {
     }
 

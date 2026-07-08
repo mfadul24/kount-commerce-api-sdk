@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kount\Tests\Unit\Serialization;
 
+use Kount\Models\Components\CommerceorchestratorV2Order;
 use Kount\Models\Components\EvaluateOrderRiskResponse;
 use Kount\Models\Components\OrderPostBody;
 use Kount\Models\Components\PaymentsDecisionPaymentsDecision;
@@ -40,6 +41,72 @@ final class ModelRoundTripTest extends TestCase
         self::assertNotNull($riskInquiry);
         self::assertSame(PaymentsDecisionPaymentsDecision::Approve, $riskInquiry->decision);
         self::assertSame(62.4, $riskInquiry->omniscore);
+    }
+
+    public function testEmptyStringDateIsDenormalizedAsNull(): void
+    {
+        // Kount returns "" (not null / not omitted) for creationDateTime on a
+        // synchronous risk inquiry; this must hydrate as null, not throw.
+        $json = (string) json_encode([
+            'orderId' => '0f8ki2qmxky1lu2h',
+            'creationDateTime' => '',
+        ]);
+
+        $order = SerializerFactory::create()->deserialize(
+            $json,
+            CommerceorchestratorV2Order::class,
+            'json',
+        );
+
+        self::assertSame('0f8ki2qmxky1lu2h', $order->orderId);
+        self::assertNull($order->creationDateTime);
+    }
+
+    public function testEmptyStringDateInFullEvaluateResponseSucceeds(): void
+    {
+        // Mirrors the raw sandbox response: a valid risk decision alongside an
+        // empty-string top-level date must deserialize rather than be discarded.
+        $json = (string) json_encode([
+            'version' => '0.0.1',
+            'order' => [
+                'orderId' => '0f8ki2qmxky1lu2h',
+                'creationDateTime' => '',
+                'riskInquiry' => [
+                    'decision' => 'APPROVE',
+                    'omniscore' => 65.4,
+                ],
+            ],
+        ]);
+
+        $response = SerializerFactory::create()->deserialize(
+            $json,
+            EvaluateOrderRiskResponse::class,
+            'json',
+        );
+
+        $order = $response->order;
+        self::assertNotNull($order);
+        self::assertNull($order->creationDateTime);
+        self::assertNotNull($order->riskInquiry);
+        self::assertSame(PaymentsDecisionPaymentsDecision::Approve, $order->riskInquiry->decision);
+        self::assertSame(65.4, $order->riskInquiry->omniscore);
+    }
+
+    public function testNonEmptyIsoDateStillParses(): void
+    {
+        $json = (string) json_encode([
+            'orderId' => '0f8ki2qmxky1lu2h',
+            'creationDateTime' => '2026-07-02T09:30:00Z',
+        ]);
+
+        $order = SerializerFactory::create()->deserialize(
+            $json,
+            CommerceorchestratorV2Order::class,
+            'json',
+        );
+
+        self::assertInstanceOf(\DateTime::class, $order->creationDateTime);
+        self::assertSame('2026-07-02T09:30:00+00:00', $order->creationDateTime->format(\DateTimeInterface::RFC3339));
     }
 
     public function testSerializesRequestBodySkippingNullsAndUsingWireNames(): void

@@ -17,6 +17,7 @@ use Kount\Tests\Support\BuildsResponses;
 use Kount\Tests\Support\MockHttpClient;
 use Kount\Tests\Support\MockNetworkException;
 use Nyholm\Psr7\Request;
+use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -27,7 +28,7 @@ final class OrdersTest extends TestCase
 {
     use BuildsResponses;
 
-    private const SERVER = 'https://api.sandbox.test/commerce';
+    private const string SERVER = 'https://api.sandbox.test/commerce';
 
     private MockHttpClient $http;
 
@@ -171,7 +172,7 @@ final class OrdersTest extends TestCase
     {
         $this->http->queue(
             $this->tokenResponse(),
-            new \Nyholm\Psr7\Response(200, [
+            new Response(200, [
                 'Content-Type' => 'application/json',
                 'X-Correlation-Id' => '2438ac3c-37eb-4902-adef-ed16b4431030',
             ], $this->fixture('get-success.json')),
@@ -204,7 +205,7 @@ final class OrdersTest extends TestCase
     {
         $this->http->queue(
             $this->tokenResponse(),
-            new \Nyholm\Psr7\Response(502, [
+            new Response(502, [
                 'Content-Type' => 'text/html',
             ], '<html>Bad Gateway</html>'),
         );
@@ -224,7 +225,7 @@ final class OrdersTest extends TestCase
         $hugeBody = str_repeat('x', 3000);
         $this->http->queue(
             $this->tokenResponse(),
-            new \Nyholm\Psr7\Response(502, [
+            new Response(502, [
                 'Content-Type' => 'text/html',
             ], $hugeBody),
         );
@@ -254,7 +255,7 @@ final class OrdersTest extends TestCase
     {
         $this->http->queue(
             $this->tokenResponse(),
-            new \Nyholm\Psr7\Response(200, [
+            new Response(200, [
                 'Content-Type' => 'text/html',
             ], '<html>login page</html>'),
         );
@@ -267,7 +268,7 @@ final class OrdersTest extends TestCase
     {
         $this->http->queue(
             $this->tokenResponse(),
-            new \Nyholm\Psr7\Response(204),
+            new Response(204),
         );
 
         // Pins the fail-closed posture: the spec always promises a JSON body,
